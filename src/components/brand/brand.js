@@ -14,5 +14,6 @@ export const covers = {
   music: 'https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=1000&q=85',
   community: brand.hero,
 };
-export const dateLabel = (event, options = { month: 'short', day: 'numeric', weekday: 'short' }) => new Intl.DateTimeFormat('en-US', { ...options, timeZone: event.timezone || 'UTC' }).format(new Date(event.starts_at));
-export const timeLabel = (event) => dateLabel(event, { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+export const coverNames = { coffee: 'Coffee', worship: 'Worship', music: 'Music', community: 'Community' };
+export const dateLabel = (event, locale = 'en-US', options = { month: 'short', day: 'numeric', weekday: 'short' }) => new Intl.DateTimeFormat(locale, { ...options, timeZone: event.timezone || 'UTC' }).format(new Date(event.starts_at));
+export const timeLabel = (event, locale = 'en-US') => dateLabel(event, locale, { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });

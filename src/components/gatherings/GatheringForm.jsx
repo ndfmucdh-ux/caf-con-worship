@@ -4,11 +4,13 @@ import { useQueryClient } from '@tanstack/react-query';
 import { ArrowUpRight, Loader2 } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { useAuth } from '@/lib/AuthContext';
+import { useLanguage } from '@/i18n/LanguageContext';
 import EventFields from '@/components/gatherings/EventFields';
 import EventAppearance from '@/components/gatherings/EventAppearance';
 const localDate = (value) => { if (!value) return ''; const d = new Date(value); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16); };
 export default function GatheringForm({ event }) {
   const { user } = useAuth();
+  const { t } = useLanguage();
   const navigate = useNavigate();
   const client = useQueryClient();
   const [form, setForm] = useState({ title: event?.title || '', description: event?.description || '', category: event?.category || 'Coffee & conversation', host_name: event?.host_name || user?.full_name || '', city: event?.city || '', venue: event?.venue || '', start: localDate(event?.starts_at), end: localDate(event?.ends_at), image_key: event?.image_key || 'coffee' });
@@ -27,7 +29,7 @@ export default function GatheringForm({ event }) {
       const saved = event ? await base44.entities.Gathering.update(event.id, payload) : await base44.entities.Gathering.create(payload);
       await client.invalidateQueries({ queryKey: ['gatherings'] }); client.invalidateQueries({ queryKey: ['hosted'] }); client.invalidateQueries({ queryKey: ['gathering', saved.id] });
       navigate(`/gatherings/${saved.id}`);
-    } catch (err) { setError(err.message || 'Couldn’t save your gathering. Please try again.'); } finally { setSaving(false); }
+    } catch { setError('Couldn’t save your gathering. Please try again.'); } finally { setSaving(false); }
   };
-  return <form onSubmit={submit} className="space-y-7 rounded-2xl border border-border bg-card p-6 sm:p-9"><EventFields form={form} setForm={setForm} /><EventAppearance form={form} setForm={setForm} /><div className="rounded-xl bg-accent/10 p-4 text-sm leading-6 text-accent">Free to attend. Open to connection. Your gathering will be public, and signed-in members can RSVP.</div>{error && <p role="alert" className="text-sm text-destructive">{error}</p>}<button disabled={saving} className="pill-button w-full sm:w-auto">{saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <ArrowUpRight className="h-4 w-4" />}{saving ? 'Saving…' : event ? 'Save changes' : 'Publish gathering'}</button></form>;
+  return <form onSubmit={submit} className="space-y-7 rounded-2xl border border-border bg-card p-6 sm:p-9"><EventFields form={form} setForm={setForm} /><EventAppearance form={form} setForm={setForm} /><div className="rounded-xl bg-accent/10 p-4 text-sm leading-6 text-accent">{t('Free to attend. Open to connection. Your gathering will be public, and signed-in members can RSVP.')}</div>{error && <p role="alert" className="text-sm text-destructive">{t(error)}</p>}<button disabled={saving} className="pill-button w-full sm:w-auto">{saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <ArrowUpRight className="h-4 w-4" />}{saving ? t('Saving…') : event ? t('Save changes') : t('Publish gathering')}</button></form>;
 }
