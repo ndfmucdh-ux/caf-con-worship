@@ -20,7 +20,7 @@ export default async function(req) {
       if (current) return Response.json({ error: 'You already have a membership' }, { status: 409 });
       const prices = await stripe.prices.list({ lookup_keys: [KEYS[plan]], active: true, limit: 1 });
       if (!prices.data[0]) return Response.json({ error: 'Plan unavailable' }, { status: 500 });
-      const base = (origin || '').startsWith('http') ? origin : 'https://cafe-worship-connect.base44.app';
+      const base = ['https://cafeconworshipconnect.com', 'https://cafe-worship-connect.base44.app'].includes(origin) ? origin : 'https://cafeconworshipconnect.com';
       const meta = { base44_app_id: secrets.get('BASE44_APP_ID'), user_id: user.id, plan };
       const session = await stripe.checkout.sessions.create({
         mode: 'subscription',

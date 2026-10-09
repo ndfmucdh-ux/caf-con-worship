@@ -30,7 +30,7 @@ export default async function(req) {
     }
     const booking = await db.Booking.create({ gathering_id: g.id, host_id: g.created_by_id, member_id: memberId, guest_name: name.trim(), guest_email: email.toLowerCase(), guest_phone: phone, qty: q, subtotal_cents: fees.subtotalCents, consumer_fee_cents: fees.consumerFeeCents, processing_fee_cents: fees.processingFeeCents, discovery_fee_cents: fees.discoveryFeeCents, host_net_cents: fees.hostNetCents, total_cents: fees.totalCents, source: src, status: 'pending', locale: locale === 'es' ? 'es' : 'en', unsub_token: crypto.randomUUID(), ...(needsWaiver ? { waiver_signed_name: waiverName.trim(), waiver_signed_at: new Date().toISOString() } : {}) });
     const stripe = new Stripe(secrets.get('STRIPE_SECRET_KEY'));
-    const base = (origin || '').startsWith('http') ? origin : 'https://cafe-worship-connect.base44.app';
+    const base = ['https://cafeconworshipconnect.com', 'https://cafe-worship-connect.base44.app'].includes(origin) ? origin : 'https://cafeconworshipconnect.com';
     const session = await stripe.checkout.sessions.create({
       mode: 'payment',
       customer_email: email,

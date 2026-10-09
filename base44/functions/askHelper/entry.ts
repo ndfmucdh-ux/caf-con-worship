@@ -12,6 +12,8 @@ Be warm, brief (under 120 words), never invent policies or prices.`;
 export default async function(req) {
   try {
     const base44 = createClientFromRequest(req);
+    const user = await base44.auth.me().catch(() => null);
+    if (!user) return Response.json({ error: 'Please sign in to use the helper.' }, { status: 401 });
     const { messages, locale } = await req.json();
     if (!Array.isArray(messages) || !messages.length) return Response.json({ error: 'No question' }, { status: 400 });
     const convo = messages.slice(-8).map((m) => `${m.role === 'user' ? 'Member' : 'Assistant'}: ${String(m.content).slice(0, 800)}`).join('\n');
