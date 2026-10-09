@@ -1,0 +1,46 @@
+{
+  "description": "Every hour, thanks guests of gatherings that just ended and asks them to rate their host",
+  "name": "Post-event feedback",
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "scheduled",
+      "events": [],
+      "schedule_mode": "recurring",
+      "cron_expression": "45 * * * *",
+      "one_time_date": null,
+      "timezone": "America/Detroit",
+      "interval_value": null,
+      "interval_unit": null,
+      "interval_anchor": null,
+      "ends_type": "never",
+      "ends_on_date": null,
+      "ends_after_count": null
+    }
+  },
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "post_event_feedback",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "send": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "postEventFollowups",
+            "args": {
+              "mode": "feedback"
+            }
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Ask for host rating"
+          }
+        }
+      }
+    ]
+  }
+}

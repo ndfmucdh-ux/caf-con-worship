@@ -1,0 +1,46 @@
+{
+  "description": "Every hour, sends a warm 'we missed you' note (plus local crews) to guests marked no-show",
+  "name": "No-show follow-up",
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "scheduled",
+      "events": [],
+      "schedule_mode": "recurring",
+      "cron_expression": "15 * * * *",
+      "one_time_date": null,
+      "timezone": "America/Detroit",
+      "interval_value": null,
+      "interval_unit": null,
+      "interval_anchor": null,
+      "ends_type": "never",
+      "ends_on_date": null,
+      "ends_after_count": null
+    }
+  },
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "no_show_followup",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "send": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "postEventFollowups",
+            "args": {
+              "mode": "no_show"
+            }
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Email no-shows"
+          }
+        }
+      }
+    ]
+  }
+}

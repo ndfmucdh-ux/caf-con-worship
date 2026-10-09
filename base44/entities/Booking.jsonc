@@ -91,6 +91,10 @@
       "type": "boolean",
       "default": false
     },
+    "followup_sent": {
+      "type": "boolean",
+      "default": false
+    },
     "unsubscribed": {
       "type": "boolean",
       "default": false

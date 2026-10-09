@@ -9,7 +9,7 @@ export default function SiteHeader() {
   const { user } = useAuth();
   const { t } = useLanguage();
   const location = useLocation();
-  const links = [{ name: 'Discover', to: '/home#gatherings' }, { name: 'Crews', to: '/crews' }, { name: 'Membership', to: '/membership' }, { name: 'My gatherings', to: '/my-gatherings' }, ...(user?.role === 'admin' ? [{ name: 'Admin', to: '/admin' }] : [])];
+  const links = [{ name: 'Discover', to: '/home#gatherings' }, { name: 'Crews', to: '/crews' }, { name: 'Membership', to: '/membership' }, { name: 'Assistants', to: '/assistants' }, { name: 'My gatherings', to: '/my-gatherings' }, ...(user?.role === 'admin' ? [{ name: 'Admin', to: '/admin' }] : [])];
   return <header className="sticky top-0 z-20 border-b border-border/70 bg-background/85 backdrop-blur-xl" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
     <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-card focus:p-4">{t('Skip to main content')}</a>
     <div className="page-shell flex h-16 items-center justify-between gap-5 lg:h-20"><BrandLogo />

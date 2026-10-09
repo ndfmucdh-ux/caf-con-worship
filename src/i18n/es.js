@@ -404,5 +404,12 @@ const es = {
   'Ends on {date}': 'Termina el {date}', 'Keep my membership': 'Mantener mi membresía', 'Cancel membership': 'Cancelar membresía',
   'Included': 'Incluido', 'Cancel your plan to switch': 'Cancela tu plan para cambiar', 'Become a {plan}': 'Hazte {plan}',
   'Welcome in. Your membership is active.': 'Bienvenido. Tu membresía está activa.', 'Confirming your membership…': 'Confirmando tu membresía…',
+  'Assistants': 'Asistentes', 'Back': 'Volver',
+  'Gathering finder': 'Buscador de encuentros', 'Find gatherings and RSVP to free ones.': 'Encuentra encuentros y confirma los gratuitos.',
+  'Welcome guide': 'Guía de bienvenida', 'New here? Join a crew and follow local hosts.': '¿Eres nuevo? Únete a un grupo y sigue a anfitriones locales.',
+  'Crew matcher': 'Buscador de grupos', 'Find the crew that fits your city and interests.': 'Encuentra el grupo ideal para tu ciudad e intereses.',
+  'Connection guide': 'Guía de conexión', 'Conversation starters for your next gathering.': 'Temas de conversación para tu próximo encuentro.',
+  'Booking helper': 'Ayuda con reservas', 'Questions about your tickets and bookings.': 'Preguntas sobre tus entradas y reservas.',
+  'Broadcast coach': 'Asesor de mensajes', 'For hosts: write warm messages to your guests.': 'Para anfitriones: escribe mensajes cálidos a tus invitados.',
 };
 export default es;

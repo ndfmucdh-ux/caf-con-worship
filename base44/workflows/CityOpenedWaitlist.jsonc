@@ -1,0 +1,66 @@
+{
+  "name": "City opened: notify waitlist",
+  "description": "When a city opens, emails Patron members on its waitlist first, then everyone else a day later",
+  "trigger": {
+    "config": {
+      "trigger_type": "entity",
+      "entity_name": "City",
+      "events": [
+        "update"
+      ]
+    },
+    "condition": "${ .trigger.old_data.status == \"dark\" and (.trigger.data.status == \"live\" or .trigger.data.status == \"dense\") }"
+  },
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "city_opened_waitlist",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "notify_patrons": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "notifyCityWaitlist",
+            "args": {
+              "cityId": "${ .trigger.entity_id }",
+              "tier": "patron"
+            }
+          },
+          "then": "head_start",
+          "x-base44": {
+            "title": "Email Patrons first"
+          }
+        }
+      },
+      {
+        "head_start": {
+          "wait": "P1D",
+          "then": "notify_rest",
+          "x-base44": {
+            "title": "Patron head start",
+            "description": "1 day"
+          }
+        }
+      },
+      {
+        "notify_rest": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "notifyCityWaitlist",
+            "args": {
+              "cityId": "${ .trigger.entity_id }",
+              "tier": "rest"
+            }
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Email everyone else"
+          }
+        }
+      }
+    ]
+  }
+}

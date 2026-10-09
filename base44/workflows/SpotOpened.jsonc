@@ -1,0 +1,66 @@
+{
+  "name": "Spot opened: notify followers",
+  "description": "When a paid booking is cancelled or refunded, tells the host's Patron followers first, then other followers 2 hours later",
+  "trigger": {
+    "config": {
+      "trigger_type": "entity",
+      "entity_name": "Booking",
+      "events": [
+        "update"
+      ]
+    },
+    "condition": "${ (.trigger.old_data.status == \"paid\" or .trigger.old_data.status == \"checked_in\") and (.trigger.data.status == \"cancelled\" or .trigger.data.status == \"refunded\") }"
+  },
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "spot_opened",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "notify_patrons": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "offerOpenSpot",
+            "args": {
+              "gatheringId": "${ .trigger.data.gathering_id }",
+              "tier": "patron"
+            }
+          },
+          "then": "head_start",
+          "x-base44": {
+            "title": "Offer to Patrons"
+          }
+        }
+      },
+      {
+        "head_start": {
+          "wait": "PT2H",
+          "then": "notify_rest",
+          "x-base44": {
+            "title": "Patron head start",
+            "description": "2 hours"
+          }
+        }
+      },
+      {
+        "notify_rest": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "offerOpenSpot",
+            "args": {
+              "gatheringId": "${ .trigger.data.gathering_id }",
+              "tier": "rest"
+            }
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Offer to other followers"
+          }
+        }
+      }
+    ]
+  }
+}

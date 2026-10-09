@@ -1,0 +1,39 @@
+{
+  "name": "Booking changed: update city activity",
+  "description": "When a booking's status changes, recalculates the activity numbers for that gathering's city",
+  "trigger": {
+    "config": {
+      "trigger_type": "entity",
+      "entity_name": "Booking",
+      "events": [
+        "update"
+      ]
+    },
+    "condition": "${ .trigger.changed_fields | index(\"status\") != null }"
+  },
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "booking_city_activity",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "recompute": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "recomputeCityLiquidity",
+            "args": {
+              "gatheringId": "${ .trigger.data.gathering_id }"
+            }
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Recalculate city"
+          }
+        }
+      }
+    ]
+  }
+}

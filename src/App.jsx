@@ -17,6 +17,7 @@ import Unsubscribe from '@/pages/Unsubscribe';
 import Account from '@/pages/Account';
 import Crews from '@/pages/Crews';
 import Membership from '@/pages/Membership';
+import Assistants from '@/pages/Assistants';
 import GatheringDetail from '@/pages/GatheringDetail';
 import HostGathering from '@/pages/HostGathering';
 import MyGatherings from '@/pages/MyGatherings';
@@ -74,6 +75,7 @@ const AuthenticatedApp = () => {
           <Route path="/host" element={<HostGathering />} />
           <Route path="/my-gatherings" element={<MyGatherings />} />
           <Route path="/admin" element={<Admin />} />
+          <Route path="/assistants" element={<Assistants />} />
         </Route>
       </Route>
       <Route path="*" element={<PageNotFound />} />

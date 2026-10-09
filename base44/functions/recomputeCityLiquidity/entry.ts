@@ -8,9 +8,13 @@ export default async function(req) {
     const base44 = createClientFromRequest(req);
     const user = await base44.auth.me();
     if (user?.role !== 'admin') return Response.json({ error: 'Forbidden' }, { status: 403 });
-    const { cityId } = await req.json().catch(() => ({}));
+    const { cityId, gatheringId } = await req.json().catch(() => ({}));
     const db = base44.asServiceRole.entities;
-    const cities = cityId ? [await db.City.get(cityId)] : (await db.City.filter({}, { limit: 100 })).items;
+    let cities;
+    if (gatheringId) {
+      const g = await db.Gathering.get(gatheringId);
+      cities = g ? (await db.City.filter({ nameEn: g.city }, { limit: 1 })).items : [];
+    } else cities = cityId ? [await db.City.get(cityId)] : (await db.City.filter({}, { limit: 100 })).items;
     const now = Date.now();
     const results = [];
     for (const city of cities) {
