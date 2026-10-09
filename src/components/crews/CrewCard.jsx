@@ -7,7 +7,7 @@ export default function CrewCard({ crew, count, joined, onToggle, busy, canJoin 
   return <article className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card">
     <Image src={covers[crew.image_key] || covers.community} alt="" className="h-40 w-full object-cover" />
     <div className="flex flex-1 flex-col p-5">
-      <p className="eyebrow flex items-center gap-1 text-primary"><MapPin className="h-3 w-3" />{crew.city}</p>
+      <p className="eyebrow flex items-center gap-1 text-primary"><MapPin className="h-3 w-3" />{crew.city}{crew.interest && <span> · {t(crew.interest)}</span>}</p>
       <h3 className="mt-2 font-heading text-xl">{crew.name}</h3>
       {crew.description && <p className="mt-2 line-clamp-3 text-sm text-muted-foreground">{crew.description}</p>}
       <div className="mt-auto flex items-center justify-between pt-5">

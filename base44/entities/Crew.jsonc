@@ -14,6 +14,16 @@
       "type": "string",
       "maxLength": 100
     },
+    "interest": {
+      "type": "string",
+      "enum": [
+        "Coffee & conversation",
+        "Worship nights",
+        "Acoustic sessions",
+        "Community tables"
+      ],
+      "default": "Coffee & conversation"
+    },
     "image_key": {
       "type": "string",
       "enum": [

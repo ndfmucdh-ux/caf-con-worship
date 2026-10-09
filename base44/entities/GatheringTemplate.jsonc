@@ -1,0 +1,84 @@
+{
+  "name": "GatheringTemplate",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 5000
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Coffee & conversation",
+        "Worship nights",
+        "Acoustic sessions",
+        "Community tables"
+      ]
+    },
+    "host_name": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "city": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "venue": {
+      "type": "string",
+      "maxLength": 180
+    },
+    "duration_minutes": {
+      "type": "number"
+    },
+    "image_key": {
+      "type": "string",
+      "enum": [
+        "coffee",
+        "worship",
+        "music",
+        "community"
+      ],
+      "default": "coffee"
+    },
+    "price_cents": {
+      "type": "number",
+      "default": 0
+    },
+    "capacity": {
+      "type": "number"
+    },
+    "waiver_en": {
+      "type": "string",
+      "maxLength": 5000
+    },
+    "waiver_es": {
+      "type": "string",
+      "maxLength": 5000
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "rls": {
+    "read": {
+      "created_by_id": "{{user.id}}"
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}

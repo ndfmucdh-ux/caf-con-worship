@@ -386,5 +386,13 @@ const es = {
   'There’s a seat for you here': 'Aquí hay un lugar para ti',
   'This sample community table brings together good coffee, new faces, and unhurried conversation. It illustrates a member-hosted gathering and is not an actual scheduled event. Create your own gathering to start welcoming people for real.': 'Esta mesa comunitaria de ejemplo reúne buen café, caras nuevas y conversación sin prisa. Ilustra un encuentro organizado por un miembro y no es un evento programado. Crea tu propio encuentro para empezar a recibir personas de verdad.',
   'Sample community café · venue to be announced': 'Café comunitario de ejemplo · lugar por anunciar',
+  'Community growth': 'Crecimiento de la comunidad', 'Last 6 months': 'Últimos 6 meses', 'Total RSVPs': 'Total de confirmaciones',
+  'Active hosts': 'Anfitriones activos', 'Attendance': 'Asistencia', 'Free RSVPs, by month': 'Confirmaciones gratis, por mes',
+  'Hosted in the last 90 days': 'Organizaron en los últimos 90 días', 'RSVPs plus checked-in guests': 'Confirmaciones más invitados registrados',
+  'We couldn’t load growth numbers.': 'No pudimos cargar las cifras de crecimiento.',
+  'Suggested for you': 'Sugerido para ti', 'Crews that match you': 'Grupos que van contigo', 'Your city': 'Tu ciudad', 'Your interest': 'Tu interés', 'Interest': 'Interés',
+  'No matching crews yet. Start one for your city.': 'Aún no hay grupos que coincidan. Crea uno para tu ciudad.',
+  'Start from a template': 'Empezar desde una plantilla', 'Delete template': 'Eliminar plantilla', 'Save this setup as a template': 'Guardar esta configuración como plantilla',
+  'e.g. Friday worship night': 'ej. Noche de adoración del viernes', 'Save template': 'Guardar plantilla', 'Template saved.': 'Plantilla guardada.',
 };
 export default es;
