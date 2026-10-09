@@ -3,6 +3,7 @@ import { ChevronRight, LogOut } from 'lucide-react';
 import { useAuth } from '@/lib/AuthContext';
 import { base44 } from '@/api/base44Client';
 import LanguageToggle from '@/i18n/LanguageToggle';
+import FollowingList from '@/components/account/FollowingList';
 import { useLanguage } from '@/i18n/LanguageContext';
 const Row = ({ to, label }) => <Link to={to} className="flex min-h-12 items-center justify-between px-4 text-base active:bg-muted">{label}<ChevronRight className="h-4 w-4 text-muted-foreground" /></Link>;
 export default function Account() {
@@ -17,6 +18,7 @@ export default function Account() {
       <Row to="/host" label={t('Host a gathering')} />
       <Row to="/home#our-story" label={t('Our story')} />
     </div>
+    <FollowingList />
     {user && <button onClick={() => base44.auth.logout('/')} className="mt-6 flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl border border-border bg-card text-destructive"><LogOut className="h-4 w-4" />{t('Sign out')}</button>}
   </div>;
 }
