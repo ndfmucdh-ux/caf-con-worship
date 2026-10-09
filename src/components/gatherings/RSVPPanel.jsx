@@ -14,11 +14,11 @@ export default function RSVPPanel({ event }) {
   const existing = query.data?.[0];
   const going = existing?.status === 'going';
   const mutation = useMutation({ mutationFn: async () => {
-    const latest = await base44.entities.Gathering.get(event.id);
-    if (latest.status !== 'published' || latest.is_sample || new Date(latest.starts_at) <= new Date()) throw new Error(CLOSED);
-    const rows = await base44.entities.RSVP.filter({ gathering_id: event.id, created_by_id: user.id });
-    const data = { gathering_id: event.id, host_id: latest.created_by_id, attendee_name: user.full_name || 'Community member', status: going ? 'cancelled' : 'going' };
-    return rows[0] ? base44.entities.RSVP.update(rows[0].id, data) : base44.entities.RSVP.create(data);
+    try {
+      return await base44.functions.invoke('setRsvp', { gatheringId: event.id, going: !going });
+    } catch (e) {
+      throw new Error(e?.response?.status === 409 ? CLOSED : e.message);
+    }
   }, onSuccess: () => { client.invalidateQueries({ queryKey: key }); client.invalidateQueries({ queryKey: ['my-rsvps'] }); } });
   const unavailable = event.is_sample || event.status === 'cancelled' || new Date(event.starts_at) <= new Date();
   return <aside className="rounded-2xl border border-border bg-card p-7 lg:sticky lg:top-28">

@@ -25,7 +25,7 @@ export default function HostRating({ event }) {
   const submit = async (e) => {
     e.preventDefault(); setState('saving');
     try {
-      await base44.entities.Review.create({ gathering_id: event.id, host_id: host, rating: stars, comment: comment.trim(), reviewer_name: user.full_name || '' });
+      await base44.functions.invoke('submitReview', { gatheringId: event.id, rating: stars, comment: comment.trim() });
       setState('done'); qc.invalidateQueries({ queryKey: ['host-rating', host] }); qc.invalidateQueries({ queryKey: ['my-review'] });
     } catch { setState('error'); }
   };
