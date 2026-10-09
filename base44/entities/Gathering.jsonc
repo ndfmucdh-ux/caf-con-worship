@@ -45,6 +45,10 @@
     "capacity": {
       "type": "number"
     },
+    "price_cents": {
+      "type": "number",
+      "default": 0
+    },
     "image_key": {
       "type": "string",
       "enum": [

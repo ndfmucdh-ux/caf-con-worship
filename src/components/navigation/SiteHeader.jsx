@@ -12,7 +12,7 @@ export default function SiteHeader() {
   const { t } = useLanguage();
   const location = useLocation();
   const [open, setOpen] = useState(false);
-  const links = [{ name: 'Discover', to: '/home#gatherings' }, { name: 'Our story', to: '/home#our-story' }, { name: 'My gatherings', to: '/my-gatherings' }];
+  const links = [{ name: 'Discover', to: '/home#gatherings' }, { name: 'Our story', to: '/home#our-story' }, { name: 'My gatherings', to: '/my-gatherings' }, ...(user?.role === 'admin' ? [{ name: 'Admin', to: '/admin' }] : [])];
   return <header className="sticky top-0 z-20 border-b border-border/70 bg-background/95 backdrop-blur-md">
     <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-card focus:p-4">{t('Skip to main content')}</a>
     <div className="page-shell flex h-20 items-center justify-between gap-5"><BrandLogo />
