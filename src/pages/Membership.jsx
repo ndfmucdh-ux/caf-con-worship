@@ -5,7 +5,7 @@ import { money } from '@/components/admin/money';
 export default function Membership() {
   const { t, locale } = useLanguage();
   return <div className="page-shell py-12 sm:py-16">
-    <div className="mx-auto max-w-2xl text-center"><p className="eyebrow text-primary">{t('Membership')}</p><h1 className="mt-3 font-heading text-4xl sm:text-5xl">{t('Good people. Greater presence.')}</h1><p className="mt-4 text-sm text-muted-foreground">{t('Choose how you want to belong.')}</p></div>
+    <div className="mx-auto max-w-2xl text-center"><p className="eyebrow text-primary">{t('Membership')}</p><h1 className="mt-3 font-heading text-4xl sm:text-5xl">{t('Gather with us')}</h1><p className="mt-4 text-sm text-muted-foreground">{t('Choose how you want to belong.')}</p></div>
     <div className="mt-12 grid gap-5 md:grid-cols-3">{plans.map((p) => <article key={p.id} className={`flex flex-col rounded-2xl border p-7 ${p.featured ? 'border-foreground bg-foreground text-background' : 'border-border bg-card'}`}>
       <p className="eyebrow">{t(p.name)}</p>
       <p className="mt-4 font-heading text-4xl">{p.price_cents ? money(p.price_cents, locale) : t('Free')}{p.price_cents > 0 && <span className="text-sm opacity-70"> / {t('month')}</span>}</p>
