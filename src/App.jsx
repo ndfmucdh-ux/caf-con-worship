@@ -8,6 +8,7 @@ import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import ScrollToTop from './components/ScrollToTop';
 // Add page imports here
 import Home from '@/pages/Home';
+import Landing from '@/pages/Landing';
 import GatheringDetail from '@/pages/GatheringDetail';
 import HostGathering from '@/pages/HostGathering';
 import MyGatherings from '@/pages/MyGatherings';
@@ -50,8 +51,9 @@ const AuthenticatedApp = () => {
       <Route path="/register" element={<Register />} />
       <Route path="/forgot-password" element={<ForgotPassword />} />
       <Route path="/reset-password" element={<ResetPassword />} />
+      <Route path="/" element={<Landing />} />
       <Route element={<SiteLayout />}>
-        <Route path="/" element={<Home />} />
+        <Route path="/home" element={<Home />} />
         <Route path="/gatherings/:id" element={<GatheringDetail />} />
         <Route element={<ProtectedRoute unauthenticatedElement={<SignInRedirect />} />}>
           <Route path="/host" element={<HostGathering />} />

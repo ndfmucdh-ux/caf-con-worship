@@ -213,5 +213,18 @@ const es = {
   'Gather with us': 'Reúnete con nosotros',
   'Page Not Found': 'Página no encontrada',
   'Go Home': 'Ir al inicio',
+  'Welcome': 'Bienvenidos',
+  'Slow mornings, meaningful conversations': 'Mañanas tranquilas, conversaciones con sentido',
+  'This is a sample gathering to show what Café con Worship can feel like, not a scheduled event. Imagine a slow Saturday morning with freshly brewed coffee, thoughtful conversation prompts, and room to meet someone new. No perfect answers, no pressure. Just come as you are.': 'Este es un encuentro de ejemplo para mostrar cómo se siente Café con Worship; no es un evento programado. Imagina una mañana de sábado tranquila con café recién hecho, temas de conversación que invitan a reflexionar y espacio para conocer a alguien nuevo. Sin respuestas perfectas, sin presión. Solo ven como eres.',
+  'Sample coffeehouse · venue to be announced': 'Cafetería de ejemplo · lugar por anunciar',
+  'An evening of worship & belonging': 'Una noche de adoración y pertenencia',
+  'A sample of the worship nights our community can host. Picture acoustic worship, shared stories, and a welcoming space to pause and reconnect. This is an example only; there is no live event or reservation available.': 'Un ejemplo de las noches de adoración que nuestra comunidad puede organizar. Imagina adoración acústica, historias compartidas y un espacio acogedor para hacer una pausa y reconectar. Es solo un ejemplo; no hay evento real ni reservas disponibles.',
+  'Sample gathering space · venue to be announced': 'Espacio de ejemplo · lugar por anunciar',
+  'Unplugged: songs around the table': 'Desconectados: canciones alrededor de la mesa',
+  'A sample acoustic session for our growing community. Bring a favorite song, listen to local musicians, and share a table over coffee. This listing is a preview of what members can create, not a confirmed event.': 'Una sesión acústica de ejemplo para nuestra comunidad en crecimiento. Trae tu canción favorita, escucha a músicos locales y comparte la mesa con un café. Esta publicación es una muestra de lo que los miembros pueden crear, no un evento confirmado.',
+  'Sample listening room · venue to be announced': 'Sala acústica de ejemplo · lugar por anunciar',
+  'There’s a seat for you here': 'Aquí hay un lugar para ti',
+  'This sample community table brings together good coffee, new faces, and unhurried conversation. It illustrates a member-hosted gathering and is not an actual scheduled event. Create your own gathering to start welcoming people for real.': 'Esta mesa comunitaria de ejemplo reúne buen café, caras nuevas y conversación sin prisa. Ilustra un encuentro organizado por un miembro y no es un evento programado. Crea tu propio encuentro para empezar a recibir personas de verdad.',
+  'Sample community café · venue to be announced': 'Café comunitario de ejemplo · lugar por anunciar',
 };
 export default es;
