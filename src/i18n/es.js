@@ -398,5 +398,11 @@ const es = {
   'Host rating': 'Calificación del anfitrión', '{n} reviews': '{n} reseñas', 'No reviews yet.': 'Aún no hay reseñas.',
   'How was your host?': '¿Qué tal tu anfitrión?', 'Share a few words (optional)': 'Comparte unas palabras (opcional)',
   'Submit review': 'Enviar reseña', 'Thank you for rating your host.': 'Gracias por calificar a tu anfitrión.',
+  'Rate and review your hosts': 'Califica y reseña a tus anfitriones', 'No service fees on paid tickets': 'Sin cargos por servicio en entradas pagadas',
+  'Cancel anytime': 'Cancela cuando quieras', 'First in line when a city opens or a spot frees up': 'Primero en la fila cuando abre una ciudad o se libera un lugar',
+  'Part of every month supports local worship nights': 'Parte de cada mes apoya noches de adoración locales',
+  'Ends on {date}': 'Termina el {date}', 'Keep my membership': 'Mantener mi membresía', 'Cancel membership': 'Cancelar membresía',
+  'Included': 'Incluido', 'Cancel your plan to switch': 'Cancela tu plan para cambiar', 'Become a {plan}': 'Hazte {plan}',
+  'Welcome in. Your membership is active.': 'Bienvenido. Tu membresía está activa.', 'Confirming your membership…': 'Confirmando tu membresía…',
 };
 export default es;

@@ -24,6 +24,10 @@ export default async function(req) {
     const fees = computeFees(g.price_cents * q, src, prior === 0);
     let memberId = '';
     try { const u = await base44.auth.me(); memberId = u?.id || ''; } catch { memberId = ''; }
+    if (memberId && (await db.Membership.count({ user_id: memberId, status: 'active' })) > 0) {
+      // Member perk: no service fee on tickets
+      fees.totalCents -= fees.consumerFeeCents; fees.consumerFeeCents = 0;
+    }
     const booking = await db.Booking.create({ gathering_id: g.id, host_id: g.created_by_id, member_id: memberId, guest_name: name.trim(), guest_email: email.toLowerCase(), guest_phone: phone, qty: q, subtotal_cents: fees.subtotalCents, consumer_fee_cents: fees.consumerFeeCents, processing_fee_cents: fees.processingFeeCents, discovery_fee_cents: fees.discoveryFeeCents, host_net_cents: fees.hostNetCents, total_cents: fees.totalCents, source: src, status: 'pending', locale: locale === 'es' ? 'es' : 'en', unsub_token: crypto.randomUUID(), ...(needsWaiver ? { waiver_signed_name: waiverName.trim(), waiver_signed_at: new Date().toISOString() } : {}) });
     const stripe = new Stripe(secrets.get('STRIPE_SECRET_KEY'));
     const base = (origin || '').startsWith('http') ? origin : 'https://cafe-worship-connect.base44.app';
@@ -34,7 +38,7 @@ export default async function(req) {
       line_items: [
         { quantity: q, price_data: { currency: 'usd', unit_amount: g.price_cents, product_data: { name: g.title } } },
         { quantity: 1, price_data: { currency: 'usd', unit_amount: fees.consumerFeeCents, product_data: { name: locale === 'es' ? 'Cargo por servicio' : 'Service fee' } } },
-      ],
+      ].filter((l) => l.price_data.unit_amount > 0),
       success_url: `${base}/checkout/success?booking=${booking.id}`,
       cancel_url: `${base}/gatherings/${g.id}`,
       metadata: { base44_app_id: secrets.get('BASE44_APP_ID'), booking_id: booking.id },
