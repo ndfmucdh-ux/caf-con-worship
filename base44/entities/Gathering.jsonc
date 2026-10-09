@@ -1,0 +1,109 @@
+{
+  "name": "Gathering",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 5000
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Coffee & conversation",
+        "Worship nights",
+        "Acoustic sessions",
+        "Community tables"
+      ]
+    },
+    "starts_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "ends_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "timezone": {
+      "type": "string"
+    },
+    "venue": {
+      "type": "string",
+      "maxLength": 180
+    },
+    "city": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "host_name": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "image_key": {
+      "type": "string",
+      "enum": [
+        "coffee",
+        "worship",
+        "music",
+        "community"
+      ],
+      "default": "coffee"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "published",
+        "cancelled"
+      ],
+      "default": "published"
+    },
+    "is_sample": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "title",
+    "description",
+    "category",
+    "starts_at",
+    "ends_at",
+    "timezone",
+    "venue",
+    "city",
+    "host_name"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

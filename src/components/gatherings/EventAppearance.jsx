@@ -1,0 +1,5 @@
+import { Image } from '@/components/ui/image';
+import { categories, covers } from '@/components/brand/brand';
+export default function EventAppearance({ form, setForm }) {
+  return <div className="space-y-6"><label className="form-label">Gathering type<select className="form-select" value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })}>{categories.map((item) => <option key={item}>{item}</option>)}</select></label><fieldset><legend className="mb-3 text-sm font-medium">Choose a cover</legend><div className="grid grid-cols-2 gap-3 sm:grid-cols-4">{Object.entries(covers).map(([key, src]) => <label key={key} className={`cursor-pointer overflow-hidden rounded-xl border-2 ${form.image_key === key ? 'border-primary' : 'border-transparent'}`}><Image src={src} alt="" className="aspect-[1.5] w-full object-cover" /><span className="flex items-center gap-2 bg-muted px-3 py-2 text-xs capitalize"><input type="radio" name="cover" checked={form.image_key === key} onChange={() => setForm({ ...form, image_key: key })} />{key}</span></label>)}</div></fieldset></div>;
+}
