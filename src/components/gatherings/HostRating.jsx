@@ -16,8 +16,8 @@ export default function HostRating({ event }) {
   const ended = new Date(event.ends_at) < new Date();
   const mine = useQuery({ queryKey: ['my-review', event.id, user?.id], enabled: !!user && ended && !event.is_sample && user.id !== host, queryFn: async () => {
     const [rev, rsvp, bk] = await Promise.all([
-      base44.entities.Review.filter({ gathering_id: event.id, created_by_id: user.id }, { limit: 1 }),
-      base44.entities.RSVP.filter({ gathering_id: event.id, created_by_id: user.id, status: 'going' }, { limit: 1 }),
+      base44.entities.Review.filter({ gathering_id: event.id, user_id: user.id }, { limit: 1 }),
+      base44.entities.RSVP.filter({ gathering_id: event.id, user_id: user.id, status: 'going' }, { limit: 1 }),
       base44.entities.Booking.filter({ gathering_id: event.id, member_id: user.id, status: { $in: ['paid', 'checked_in'] } }, { limit: 1 }),
     ]);
     return { reviewed: rev.items.length > 0, attended: rsvp.items.length + bk.items.length > 0 };

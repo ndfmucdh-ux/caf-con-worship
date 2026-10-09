@@ -15,13 +15,13 @@ export default async function(req) {
       return Response.json({ error: 'Not eligible' }, { status: 403 });
     }
     const [reviewed, rsvps, bookings] = await Promise.all([
-      db.Review.count({ gathering_id: g.id, created_by_id: user.id }),
-      db.RSVP.count({ gathering_id: g.id, created_by_id: user.id, status: 'going' }),
+      db.Review.count({ gathering_id: g.id, user_id: user.id }),
+      db.RSVP.count({ gathering_id: g.id, user_id: user.id, status: 'going' }),
       db.Booking.count({ gathering_id: g.id, member_id: user.id, status: { $in: ['paid', 'checked_in'] } }),
     ]);
     if (reviewed > 0) return Response.json({ error: 'Already reviewed' }, { status: 409 });
     if (rsvps + bookings === 0) return Response.json({ error: 'Not eligible' }, { status: 403 });
-    await db.Review.create({ gathering_id: g.id, host_id: g.created_by_id, rating: stars, comment: String(comment).trim().slice(0, 1000), reviewer_name: user.full_name || '', created_by_id: user.id });
+    await db.Review.create({ gathering_id: g.id, host_id: g.created_by_id, rating: stars, comment: String(comment).trim().slice(0, 1000), reviewer_name: user.full_name || '', user_id: user.id });
     return Response.json({ ok: true });
   } catch (error) {
     console.error('submitReview', error);

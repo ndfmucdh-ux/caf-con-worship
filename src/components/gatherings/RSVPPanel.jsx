@@ -10,7 +10,7 @@ export default function RSVPPanel({ event }) {
   const { t } = useLanguage();
   const client = useQueryClient();
   const key = ['rsvp', event.id, user?.id];
-  const query = useQuery({ queryKey: key, queryFn: () => base44.entities.RSVP.filter({ gathering_id: event.id, created_by_id: user.id }), enabled: !!user });
+  const query = useQuery({ queryKey: key, queryFn: () => base44.entities.RSVP.filter({ gathering_id: event.id, user_id: user.id }), enabled: !!user });
   const existing = query.data?.[0];
   const going = existing?.status === 'going';
   const mutation = useMutation({ mutationFn: async () => {

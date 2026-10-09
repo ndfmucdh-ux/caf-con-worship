@@ -13,13 +13,13 @@ export default async function(req) {
     if (!g || g.status !== 'published' || g.is_sample || g.price_cents > 0 || new Date(g.starts_at) <= new Date()) {
       return Response.json({ error: 'closed' }, { status: 409 });
     }
-    const rows = await db.RSVP.filter({ gathering_id: g.id, created_by_id: user.id });
+    const rows = await db.RSVP.filter({ gathering_id: g.id, user_id: user.id });
     const existing = (rows.items || rows)[0];
     const status = going ? 'going' : 'cancelled';
     if (existing) {
       await db.RSVP.update(existing.id, { status, attendee_name: user.full_name || 'Community member', host_id: g.created_by_id });
     } else if (going) {
-      await db.RSVP.create({ gathering_id: g.id, host_id: g.created_by_id, attendee_name: user.full_name || 'Community member', status, created_by_id: user.id });
+      await db.RSVP.create({ gathering_id: g.id, host_id: g.created_by_id, attendee_name: user.full_name || 'Community member', status, user_id: user.id });
     }
     return Response.json({ status });
   } catch (error) {

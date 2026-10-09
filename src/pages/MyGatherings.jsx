@@ -13,7 +13,7 @@ export default function MyGatherings() {
   const { user } = useAuth();
   const { t } = useLanguage();
   const [view, setView] = useState('going');
-  const rsvps = useQuery({ queryKey: ['my-rsvps', user.id], queryFn: () => base44.entities.RSVP.filter({ created_by_id: user.id, status: 'going' }, '-created_date', 500) });
+  const rsvps = useQuery({ queryKey: ['my-rsvps', user.id], queryFn: () => base44.entities.RSVP.filter({ user_id: user.id, status: 'going' }, '-created_date', 500) });
   const ids = [...new Set((rsvps.data || []).map((r) => r.gathering_id))];
   const attending = useQuery({ queryKey: ['gatherings', 'attending', ids], queryFn: () => base44.entities.Gathering.filter({ id: { $in: ids } }, 'starts_at', 500), enabled: ids.length > 0 });
   const hosted = useQuery({ queryKey: ['hosted', user.id], queryFn: () => base44.entities.Gathering.filter({ created_by_id: user.id }, '-starts_at', 500) });
