@@ -17,6 +17,13 @@ export default async function(req) {
       const sold = await db.Booking.aggregate({ query: { gathering_id: g.id, status: { $in: ['paid', 'checked_in'] } }, sum: 'qty' });
       if ((sold.rows?.[0]?.sum_qty || 0) + q > g.capacity) return Response.json({ error: 'Sold out' }, { status: 409 });
     }
+    // Abuse guard for guest checkout: cap unpaid checkout attempts per email and per gathering
+    const hourAgo = new Date(Date.now() - 3600_000).toISOString();
+    const [byEmail, byGathering] = await Promise.all([
+      db.Booking.count({ guest_email: email.toLowerCase(), status: 'pending', created_date: { $gte: hourAgo } }),
+      db.Booking.count({ gathering_id: g.id, status: 'pending', created_date: { $gte: hourAgo } }),
+    ]);
+    if (byEmail >= 5 || byGathering >= 50) return Response.json({ error: 'Too many checkout attempts. Please try again later.' }, { status: 429 });
     const needsWaiver = !!(g.waiver_en || g.waiver_es);
     if (needsWaiver && !waiverName?.trim()) return Response.json({ error: 'Waiver required' }, { status: 400 });
     const src = source === 'host_link' ? 'host_link' : 'platform';
