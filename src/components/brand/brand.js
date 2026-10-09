@@ -5,13 +5,16 @@ export const brand = {
   mark: BRAND_ROOT + 'cfda1e87b_CafeconWorship-13.png',
   lightMark: BRAND_ROOT + '3a2e6c8c1_CafeconWorship-14.png',
   pattern: BRAND_ROOT + 'b4983bebe_CafeconWorship-27.png',
-  hero: BRAND_ROOT + '55ece2d80_generated_image.png',
+  hero: BRAND_ROOT + '432f3f747_generated_image.png',
+  latte: BRAND_ROOT + 'a41fd3066_generated_image.png',
+  guitar: BRAND_ROOT + '948f8f8ca_generated_image.png',
+  candle: BRAND_ROOT + '67ad55fbf_generated_image.png',
 };
 export const categories = ['Coffee & conversation', 'Worship nights', 'Acoustic sessions', 'Community tables'];
 export const covers = {
-  coffee: 'https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1000&q=85',
-  worship: 'https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=1000&q=85',
-  music: 'https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=1000&q=85',
+  coffee: brand.latte,
+  worship: brand.candle,
+  music: brand.guitar,
   community: brand.hero,
 };
 export const coverNames = { coffee: 'Coffee', worship: 'Worship', music: 'Music', community: 'Community' };

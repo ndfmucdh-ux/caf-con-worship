@@ -41,6 +41,12 @@ module.exports = {
   				DEFAULT: 'hsl(var(--destructive))',
   				foreground: 'hsl(var(--destructive-foreground))'
   			},
+  			cream: 'hsl(var(--cream))',
+  			latte: 'hsl(var(--latte))',
+  			caramel: 'hsl(var(--caramel))',
+  			terracotta: 'hsl(var(--terracotta))',
+  			olive: 'hsl(var(--olive))',
+  			espresso: 'hsl(var(--espresso))',
   			border: 'hsl(var(--border))',
   			input: 'hsl(var(--input))',
   			ring: 'hsl(var(--ring))',

@@ -1,88 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Didact+Gothic&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* Brand palette: Cream #F8E9D7 · Latte #D7B898 · Caramel #C78748 · Terracotta #BE6348 · Olive #6B7154 · Espresso #311F14 */
 @layer base {
   :root {
-    --background: 40 33% 97%;
-    --foreground: 25 35% 16%;
-    --card: 40 40% 99%;
-    --card-foreground: 25 35% 16%;
-    --popover: 40 40% 99%;
-    --popover-foreground: 25 35% 16%;
-    --primary: 16 48% 42%;
-    --primary-foreground: 40 45% 98%;
-    --secondary: 34 37% 86%;
-    --secondary-foreground: 25 35% 16%;
-    --muted: 38 24% 92%;
-    --muted-foreground: 28 13% 40%;
-    --accent: 74 13% 36%;
-    --accent-foreground: 42 35% 96%;
-    --destructive: 0 65% 43%;
+    --cream: 33 70% 91%;
+    --latte: 31 44% 72%;
+    --caramel: 30 53% 53%;
+    --terracotta: 14 48% 51%;
+    --olive: 72 15% 39%;
+    --espresso: 23 42% 14%;
+    --background: 33 70% 91%;
+    --foreground: 23 42% 14%;
+    --card: 33 70% 96%;
+    --card-foreground: 23 42% 14%;
+    --popover: 33 70% 96%;
+    --popover-foreground: 23 42% 14%;
+    --primary: 14 48% 51%;
+    --primary-foreground: 33 70% 91%;
+    --secondary: 31 44% 72%;
+    --secondary-foreground: 23 42% 14%;
+    --muted: 33 55% 87%;
+    --muted-foreground: 23 25% 32%;
+    --accent: 72 15% 39%;
+    --accent-foreground: 33 70% 91%;
+    --destructive: 0 65% 40%;
     --destructive-foreground: 0 0% 100%;
-    --border: 33 22% 85%;
-    --input: 33 22% 80%;
-    --ring: 16 48% 42%;
-    --chart-1: 16 48% 42%;
-    --chart-2: 74 13% 36%;
-    --chart-3: 34 37% 66%;
-    --chart-4: 25 35% 26%;
-    --chart-5: 40 33% 77%;
+    --border: 31 40% 80%;
+    --input: 31 35% 74%;
+    --ring: 14 48% 51%;
+    --chart-1: 14 48% 51%;
+    --chart-2: 72 15% 39%;
+    --chart-3: 30 53% 53%;
+    --chart-4: 23 42% 14%;
+    --chart-5: 31 44% 72%;
     --radius: 0.75rem;
-    --font-heading: Georgia, 'Times New Roman', serif;
-    --font-body: 'Helvetica Neue', Arial, sans-serif;
-    --font-display: Georgia, 'Times New Roman', serif;
+    --font-heading: 'Century Gothic Paneuropean', 'Century Gothic', 'Didact Gothic', 'Futura', sans-serif;
+    --font-body: 'Century Gothic Paneuropean', 'Century Gothic', 'Didact Gothic', 'Futura', sans-serif;
+    --font-display: 'Century Gothic Paneuropean', 'Century Gothic', 'Didact Gothic', 'Futura', sans-serif;
     --font-mono: ui-monospace, monospace;
-    --sidebar-background: 40 33% 97%;
-    --sidebar-foreground: 25 35% 16%;
-    --sidebar-primary: 16 48% 42%;
-    --sidebar-primary-foreground: 40 45% 98%;
-    --sidebar-accent: 38 24% 92%;
-    --sidebar-accent-foreground: 25 35% 16%;
-    --sidebar-border: 33 22% 85%;
-    --sidebar-ring: 16 48% 42%;
+    --sidebar-background: 33 70% 91%;
+    --sidebar-foreground: 23 42% 14%;
+    --sidebar-primary: 14 48% 51%;
+    --sidebar-primary-foreground: 33 70% 91%;
+    --sidebar-accent: 33 55% 87%;
+    --sidebar-accent-foreground: 23 42% 14%;
+    --sidebar-border: 31 40% 80%;
+    --sidebar-ring: 14 48% 51%;
   }
 
   .dark {
-    --background: 25 25% 10%; --foreground: 40 33% 94%;
-    --card: 25 24% 14%; --card-foreground: 40 33% 94%;
-    --popover: 25 24% 14%; --popover-foreground: 40 33% 94%;
-    --primary: 17 48% 64%; --primary-foreground: 25 35% 10%;
-    --secondary: 33 20% 25%; --secondary-foreground: 40 33% 94%;
-    --muted: 25 15% 20%; --muted-foreground: 34 20% 72%;
-    --accent: 74 15% 62%; --accent-foreground: 25 35% 10%;
-    --destructive: 0 65% 60%; --destructive-foreground: 25 35% 10%;
-    --border: 30 15% 28%; --input: 30 15% 35%; --ring: 17 48% 64%;
-    --chart-1: 17 48% 64%; --chart-2: 74 15% 62%; --chart-3: 34 37% 66%; --chart-4: 25 35% 56%; --chart-5: 40 33% 77%;
-    --sidebar-background: 25 25% 10%; --sidebar-foreground: 40 33% 94%;
-    --sidebar-primary: 17 48% 64%; --sidebar-primary-foreground: 25 35% 10%;
-    --sidebar-accent: 25 15% 20%; --sidebar-accent-foreground: 40 33% 94%;
-    --sidebar-border: 30 15% 28%; --sidebar-ring: 17 48% 64%;
+    --background: 23 42% 14%; --foreground: 33 70% 91%;
+    --card: 23 38% 18%; --card-foreground: 33 70% 91%;
+    --popover: 23 38% 18%; --popover-foreground: 33 70% 91%;
+    --primary: 31 44% 72%; --primary-foreground: 23 42% 14%;
+    --secondary: 23 30% 24%; --secondary-foreground: 33 70% 91%;
+    --muted: 23 30% 20%; --muted-foreground: 31 44% 72%;
+    --accent: 30 53% 53%; --accent-foreground: 23 42% 14%;
+    --destructive: 0 65% 60%; --destructive-foreground: 23 42% 14%;
+    --border: 23 25% 28%; --input: 23 25% 34%; --ring: 31 44% 72%;
+    --chart-1: 31 44% 72%; --chart-2: 30 53% 53%; --chart-3: 14 48% 51%; --chart-4: 72 15% 39%; --chart-5: 33 70% 91%;
+    --sidebar-background: 23 42% 14%; --sidebar-foreground: 33 70% 91%;
+    --sidebar-primary: 31 44% 72%; --sidebar-primary-foreground: 23 42% 14%;
+    --sidebar-accent: 23 30% 20%; --sidebar-accent-foreground: 33 70% 91%;
+    --sidebar-border: 23 25% 28%; --sidebar-ring: 31 44% 72%;
   }
 }
 
-
-
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-
-  body {
-    @apply bg-background text-foreground font-body antialiased;
-  }
+  * { @apply border-border outline-ring/50; }
+  body { @apply bg-background text-foreground font-body antialiased; }
+  /* Headline: Light · All caps · open tracking */
+  h1, h2, h3 { font-family: var(--font-heading); font-weight: 300; text-transform: uppercase; letter-spacing: 0.08em; text-wrap: balance; }
   button, a, select { -webkit-tap-highlight-color: transparent; }
   button, select { cursor: pointer; }
   button:disabled { cursor: not-allowed; }
   :focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 4px; }
   html { scroll-behavior: smooth; scroll-padding-top: 100px; }
-  h1, h2, h3 { text-wrap: balance; }
   ::selection { background: hsl(var(--secondary)); }
 }
 @layer components {
   .page-shell { @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12; }
-  .eyebrow { @apply text-[11px] font-semibold uppercase tracking-[0.22em]; }
-  .pill-button { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-50; }
+  /* Caption: Regular · All caps · tracking 200 */
+  .eyebrow { @apply text-[11px] font-normal uppercase tracking-[0.2em]; }
+  .pill-button { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-foreground px-6 py-3 text-xs uppercase tracking-[0.15em] text-background transition-colors hover:bg-primary disabled:opacity-50; }
   .form-label { @apply flex flex-col gap-2 text-sm font-medium; }
   .form-label input, .form-label textarea, .form-select { @apply rounded-lg border border-input bg-card px-3 py-3 text-base; }
   .brand-lockup { @apply relative block h-11 w-[220px] overflow-hidden; }
