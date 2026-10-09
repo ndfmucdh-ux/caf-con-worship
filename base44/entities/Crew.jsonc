@@ -1,0 +1,66 @@
+{
+  "name": "Crew",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 600
+    },
+    "city": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "image_key": {
+      "type": "string",
+      "enum": [
+        "coffee",
+        "worship",
+        "music",
+        "community"
+      ],
+      "default": "community"
+    },
+    "owner_name": {
+      "type": "string",
+      "maxLength": 100
+    }
+  },
+  "required": [
+    "name",
+    "city"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

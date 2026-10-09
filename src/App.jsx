@@ -15,6 +15,8 @@ import Admin from '@/pages/Admin';
 import CheckoutSuccess from '@/pages/CheckoutSuccess';
 import Unsubscribe from '@/pages/Unsubscribe';
 import Account from '@/pages/Account';
+import Crews from '@/pages/Crews';
+import Membership from '@/pages/Membership';
 import GatheringDetail from '@/pages/GatheringDetail';
 import HostGathering from '@/pages/HostGathering';
 import MyGatherings from '@/pages/MyGatherings';
@@ -66,6 +68,8 @@ const AuthenticatedApp = () => {
         <Route path="/checkout/success" element={<CheckoutSuccess />} />
         <Route path="/unsubscribe" element={<Unsubscribe />} />
         <Route path="/account" element={<Account />} />
+        <Route path="/crews" element={<Crews />} />
+        <Route path="/membership" element={<Membership />} />
         <Route element={<ProtectedRoute unauthenticatedElement={<SignInRedirect />} />}>
           <Route path="/host" element={<HostGathering />} />
           <Route path="/my-gatherings" element={<MyGatherings />} />
