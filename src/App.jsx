@@ -13,6 +13,7 @@ import CityPage from '@/pages/CityPage';
 import AdminCities from '@/pages/AdminCities';
 import Admin from '@/pages/Admin';
 import CheckoutSuccess from '@/pages/CheckoutSuccess';
+import Unsubscribe from '@/pages/Unsubscribe';
 import GatheringDetail from '@/pages/GatheringDetail';
 import HostGathering from '@/pages/HostGathering';
 import MyGatherings from '@/pages/MyGatherings';
@@ -62,6 +63,7 @@ const AuthenticatedApp = () => {
         <Route path="/cities/:slug" element={<CityPage />} />
         <Route path="/admin/cities" element={<AdminCities />} />
         <Route path="/checkout/success" element={<CheckoutSuccess />} />
+        <Route path="/unsubscribe" element={<Unsubscribe />} />
         <Route element={<ProtectedRoute unauthenticatedElement={<SignInRedirect />} />}>
           <Route path="/host" element={<HostGathering />} />
           <Route path="/my-gatherings" element={<MyGatherings />} />

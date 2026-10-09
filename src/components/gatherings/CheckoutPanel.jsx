@@ -6,7 +6,8 @@ import { useLanguage } from '@/i18n/LanguageContext';
 export default function CheckoutPanel({ event }) {
   const { user } = useAuth();
   const { t, lang, locale } = useLanguage();
-  const [form, setForm] = useState({ name: user?.full_name || '', email: user?.email || '', phone: '', qty: 1 });
+  const [form, setForm] = useState({ name: user?.full_name || '', email: user?.email || '', phone: '', qty: 1, waiverName: '' });
+  const waiver = (lang === 'es' ? event.waiver_es || event.waiver_en : event.waiver_en || event.waiver_es) || '';
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const price = new Intl.NumberFormat(locale, { style: 'currency', currency: 'USD' }).format(event.price_cents / 100);
@@ -32,6 +33,7 @@ export default function CheckoutPanel({ event }) {
       <label className="form-label">{t('Email')}<input required type="email" value={form.email} onChange={set('email')} /></label>
       <label className="form-label">{t('Phone (optional)')}<input type="tel" value={form.phone} onChange={set('phone')} /></label>
       <label className="form-label">{t('Tickets')}<input type="number" min="1" max="10" value={form.qty} onChange={set('qty')} /></label>
+      {waiver && <div className="space-y-3 rounded-xl border border-border bg-background p-4"><p className="eyebrow text-primary">{t('Waiver')}</p><div className="max-h-40 overflow-y-auto whitespace-pre-wrap text-xs leading-6 text-muted-foreground">{waiver}</div><label className="form-label">{t('Type your full name to sign')}<input required value={form.waiverName} onChange={set('waiverName')} /></label><label className="flex min-h-11 items-center gap-3 text-sm"><input type="checkbox" required className="h-5 w-5" />{t('I have read and agree to this waiver')}</label></div>}
       {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
       <button disabled={busy} className="pill-button w-full">{busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Lock className="h-4 w-4" />}{t('Reserve & pay')}</button>
       <p className="text-xs text-muted-foreground">{t('No account needed. A service fee is shown at checkout.')}</p>

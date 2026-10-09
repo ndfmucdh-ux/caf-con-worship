@@ -75,6 +75,28 @@
         "es"
       ],
       "default": "en"
+    },
+    "waiver_signed_name": {
+      "type": "string"
+    },
+    "waiver_signed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "reminded_24h": {
+      "type": "boolean",
+      "default": false
+    },
+    "reminded_2h": {
+      "type": "boolean",
+      "default": false
+    },
+    "unsubscribed": {
+      "type": "boolean",
+      "default": false
+    },
+    "unsub_token": {
+      "type": "string"
     }
   },
   "required": [

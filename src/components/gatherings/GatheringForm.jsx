@@ -13,7 +13,7 @@ export default function GatheringForm({ event }) {
   const { t } = useLanguage();
   const navigate = useNavigate();
   const client = useQueryClient();
-  const [form, setForm] = useState({ title: event?.title || '', description: event?.description || '', category: event?.category || 'Coffee & conversation', host_name: event?.host_name || user?.full_name || '', city: event?.city || '', venue: event?.venue || '', start: localDate(event?.starts_at), end: localDate(event?.ends_at), image_key: event?.image_key || 'coffee', price: event?.price_cents ? String(event.price_cents / 100) : '0', capacity: event?.capacity ? String(event.capacity) : '' });
+  const [form, setForm] = useState({ title: event?.title || '', description: event?.description || '', category: event?.category || 'Coffee & conversation', host_name: event?.host_name || user?.full_name || '', city: event?.city || '', venue: event?.venue || '', start: localDate(event?.starts_at), end: localDate(event?.ends_at), image_key: event?.image_key || 'coffee', price: event?.price_cents ? String(event.price_cents / 100) : '0', capacity: event?.capacity ? String(event.capacity) : '', waiver_en: event?.waiver_en || '', waiver_es: event?.waiver_es || '' });
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
   const submit = async (e) => {

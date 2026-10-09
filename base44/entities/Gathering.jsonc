@@ -49,6 +49,14 @@
       "type": "number",
       "default": 0
     },
+    "waiver_en": {
+      "type": "string",
+      "maxLength": 5000
+    },
+    "waiver_es": {
+      "type": "string",
+      "maxLength": 5000
+    },
     "image_key": {
       "type": "string",
       "enum": [
