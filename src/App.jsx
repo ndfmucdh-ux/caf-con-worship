@@ -9,6 +9,8 @@ import ScrollToTop from './components/ScrollToTop';
 // Add page imports here
 import Home from '@/pages/Home';
 import Landing from '@/pages/Landing';
+import CityPage from '@/pages/CityPage';
+import AdminCities from '@/pages/AdminCities';
 import GatheringDetail from '@/pages/GatheringDetail';
 import HostGathering from '@/pages/HostGathering';
 import MyGatherings from '@/pages/MyGatherings';
@@ -55,6 +57,8 @@ const AuthenticatedApp = () => {
       <Route element={<SiteLayout />}>
         <Route path="/home" element={<Home />} />
         <Route path="/gatherings/:id" element={<GatheringDetail />} />
+        <Route path="/cities/:slug" element={<CityPage />} />
+        <Route path="/admin/cities" element={<AdminCities />} />
         <Route element={<ProtectedRoute unauthenticatedElement={<SignInRedirect />} />}>
           <Route path="/host" element={<HostGathering />} />
           <Route path="/my-gatherings" element={<MyGatherings />} />

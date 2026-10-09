@@ -1,0 +1,88 @@
+{
+  "name": "City",
+  "type": "object",
+  "properties": {
+    "slug": {
+      "type": "string"
+    },
+    "nameEn": {
+      "type": "string"
+    },
+    "nameEs": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "dark",
+        "live",
+        "dense"
+      ],
+      "default": "dark"
+    },
+    "timezone": {
+      "type": "string",
+      "default": "America/New_York"
+    },
+    "country": {
+      "type": "string",
+      "default": "US"
+    },
+    "lat": {
+      "type": "number"
+    },
+    "lng": {
+      "type": "number"
+    },
+    "activeHosts": {
+      "type": "number",
+      "default": 0
+    },
+    "bookableNext14": {
+      "type": "number",
+      "default": 0
+    },
+    "categories": {
+      "type": "number",
+      "default": 0
+    },
+    "medianFill30d": {
+      "type": "number",
+      "default": 0
+    },
+    "weeklyRepeatRate": {
+      "type": "number",
+      "default": 0
+    },
+    "liquidityUpdatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "overrideReason": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "slug",
+    "nameEn",
+    "nameEs"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
