@@ -21,7 +21,8 @@ export default async function(req) {
       await base44.asServiceRole.integrations.Core.SendEmail({
         to: a.email,
         subject: `${urgent ? 'URGENT: ' : ''}New ${inc.category} report · ${inc.gathering_title || g?.title || 'gathering'}`,
-        body: `A new report needs review.\n\nCategory: ${inc.category}\nGathering: ${g?.title || inc.gathering_title || inc.gathering_id}${g ? ` (${g.city}, host ${g.host_name})` : ''}\n\n${inc.details}\n\nReview it in Admin → Reports: ${APP}/admin`,
+        // Plain-text only: report text is user-submitted, so it must never be rendered as HTML
+        text: `A new report needs review.\n\nCategory: ${inc.category}\nGathering: ${g?.title || inc.gathering_title || inc.gathering_id}${g ? ` (${g.city}, host ${g.host_name})` : ''}\n\n${inc.details}\n\nReview it in Admin → Reports: ${APP}/admin`,
       }).catch((e) => console.error('escalate email', e.message));
     }
     return Response.json({ notified: list.length, urgent });
