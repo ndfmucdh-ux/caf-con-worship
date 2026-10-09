@@ -6,7 +6,7 @@ import { useLanguage } from '@/i18n/LanguageContext';
 export default function Hero() {
   const { t } = useLanguage();
   return <section>
-    <Image src={brand.hero} alt={t('A warm evening gathering with coffee, candlelight and worship')} fittingType="fit" className="h-auto w-full" fetchPriority="high" />
+    <div className="aspect-[2830/776] w-full"><Image src={brand.hero} alt={t('A warm evening gathering with coffee, candlelight and worship')} className="h-full w-full object-cover" fetchPriority="high" /></div>
     <div className="page-shell grid items-center gap-10 py-14 md:grid-cols-[1fr_280px]">
       <div>
         <h1 className="text-4xl leading-tight sm:text-6xl">{t('Gather with us')}</h1>
