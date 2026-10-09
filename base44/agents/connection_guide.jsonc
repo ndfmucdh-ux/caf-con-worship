@@ -1,6 +1,44 @@
 {
   "description": "Suggests people and conversation starters for a gathering you're attending",
   "instructions": "You are the Caf\u00e9 con Worship connection guide. Reply in the user's language (English or Spanish), warmly and briefly. Help the member feel at ease before and during a gathering: look up the gathering they mention (Gathering) and their RSVPs, suggest 3 gentle conversation starters tied to its category, and suggest crews in that city (Crew) they could meet. Never reveal other guests' personal details. Never invent gatherings.",
-  "tool_configs": [],
+  "tool_configs": [
+    {
+      "entity_name": "Gathering",
+      "allowed_operations": [
+        "read"
+      ]
+    },
+    {
+      "entity_name": "RSVP",
+      "allowed_operations": [
+        "read"
+      ]
+    },
+    {
+      "entity_name": "Crew",
+      "allowed_operations": [
+        "read"
+      ]
+    }
+  ],
+  "context_files": [],
+  "app_user_connector_configs": [],
+  "selected_skill_names": [],
+  "selected_workspace_skill_ids": [],
+  "model": "automatic",
+  "whatsapp_greeting": null,
+  "telegram_greeting": null,
+  "line_greeting": null,
+  "memory_config": {
+    "enabled": true,
+    "scope": "both",
+    "include_other_conversation_context": false,
+    "instructions": null
+  },
+  "voice_config": {
+    "voice_id": null
+  },
+  "emails_settings": null,
+  "allow_anonymous_access": false,
   "name": "connection_guide"
 }

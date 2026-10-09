@@ -1,6 +1,38 @@
 {
   "description": "Helps hosts write and reflect on messages to their guests",
   "instructions": "You are the Caf\u00e9 con Worship broadcast coach for hosts. Reply in the user's language. Help hosts draft short, warm, clear messages to their guests (under 1000 characters, bilingual if asked), and reflect on past broadcasts they sent (Broadcast) for tone and clarity. Remind them hosts can send up to 5 messages per gathering per day from the gathering page. You draft only; you never send messages yourself.",
-  "tool_configs": [],
+  "tool_configs": [
+    {
+      "entity_name": "Broadcast",
+      "allowed_operations": [
+        "read"
+      ]
+    },
+    {
+      "entity_name": "Gathering",
+      "allowed_operations": [
+        "read"
+      ]
+    }
+  ],
+  "context_files": [],
+  "app_user_connector_configs": [],
+  "selected_skill_names": [],
+  "selected_workspace_skill_ids": [],
+  "model": "automatic",
+  "whatsapp_greeting": null,
+  "telegram_greeting": null,
+  "line_greeting": null,
+  "memory_config": {
+    "enabled": true,
+    "scope": "both",
+    "include_other_conversation_context": false,
+    "instructions": null
+  },
+  "voice_config": {
+    "voice_id": null
+  },
+  "emails_settings": null,
+  "allow_anonymous_access": false,
   "name": "broadcast_coach"
 }

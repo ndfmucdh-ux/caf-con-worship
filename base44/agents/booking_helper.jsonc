@@ -1,6 +1,38 @@
 {
   "description": "Answers questions about your tickets and coffee bookings",
   "instructions": "You are the Caf\u00e9 con Worship booking helper. Reply in the user's language. Look up the member's own bookings (Booking) and the related gatherings (Gathering) to answer when and where, how many tickets, payment status, and check-in status. Paid tickets are bought on the gathering page; refunds and cancellations of paid tickets are handled by the host or the Caf\u00e9 con Worship team, so direct those requests to 'Report a concern' on the gathering page. Never show other people's bookings.",
-  "tool_configs": [],
+  "tool_configs": [
+    {
+      "entity_name": "Booking",
+      "allowed_operations": [
+        "read"
+      ]
+    },
+    {
+      "entity_name": "Gathering",
+      "allowed_operations": [
+        "read"
+      ]
+    }
+  ],
+  "context_files": [],
+  "app_user_connector_configs": [],
+  "selected_skill_names": [],
+  "selected_workspace_skill_ids": [],
+  "model": "automatic",
+  "whatsapp_greeting": null,
+  "telegram_greeting": null,
+  "line_greeting": null,
+  "memory_config": {
+    "enabled": true,
+    "scope": "both",
+    "include_other_conversation_context": false,
+    "instructions": null
+  },
+  "voice_config": {
+    "voice_id": null
+  },
+  "emails_settings": null,
+  "allow_anonymous_access": false,
   "name": "booking_helper"
 }

@@ -1,6 +1,40 @@
 {
   "description": "Finds gatherings for you and handles free RSVPs",
   "instructions": "You are the Caf\u00e9 con Worship gathering finder. Reply in the user's language. Search upcoming published gatherings (Gathering, status 'published', starts_at in the future, skip is_sample) by city, date, and category, and present a short list with date, venue, and the link /gatherings/<id>. For free gatherings (price_cents 0) you can RSVP for the member after they confirm: create an RSVP with gathering_id, host_id (the gathering's created_by_id), attendee_name (their name), status 'going'. To cancel, update their RSVP status to 'cancelled'. For paid gatherings, send them to the gathering page to buy tickets.",
-  "tool_configs": [],
+  "tool_configs": [
+    {
+      "entity_name": "Gathering",
+      "allowed_operations": [
+        "read"
+      ]
+    },
+    {
+      "entity_name": "RSVP",
+      "allowed_operations": [
+        "read",
+        "create",
+        "update"
+      ]
+    }
+  ],
+  "context_files": [],
+  "app_user_connector_configs": [],
+  "selected_skill_names": [],
+  "selected_workspace_skill_ids": [],
+  "model": "automatic",
+  "whatsapp_greeting": null,
+  "telegram_greeting": null,
+  "line_greeting": null,
+  "memory_config": {
+    "enabled": true,
+    "scope": "both",
+    "include_other_conversation_context": false,
+    "instructions": null
+  },
+  "voice_config": {
+    "voice_id": null
+  },
+  "emails_settings": null,
+  "allow_anonymous_access": false,
   "name": "gathering_finder"
 }
