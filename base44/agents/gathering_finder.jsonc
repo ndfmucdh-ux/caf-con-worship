@@ -13,6 +13,10 @@
       "allowed_operations": [
         "read"
       ]
+    },
+    {
+      "function_name": "setRsvp",
+      "description": "RSVP the current member to a free gathering (going true) or cancel (going false). Input: {gatheringId, going}."
     }
   ],
   "context_files": [],
