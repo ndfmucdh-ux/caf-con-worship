@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import BrandSelect from '@/components/ui/BrandSelect';
 import { base44 } from '@/api/base44Client';
 import { useAuth } from '@/lib/AuthContext';
 import { useLanguage } from '@/i18n/LanguageContext';
@@ -20,7 +21,7 @@ export default function CrewForm({ onDone }) {
     <label className="form-label">{t('Crew name')}<input required maxLength={80} value={f.name} onChange={set('name')} /></label>
     <label className="form-label">{t('City')}<input required maxLength={100} value={f.city} onChange={set('city')} /></label>
     <label className="form-label sm:col-span-2">{t('What brings you together?')}<textarea rows={3} maxLength={600} value={f.description} onChange={set('description')} /></label>
-    <label className="form-label">{t('Cover')}<select className="form-select" value={f.image_key} onChange={set('image_key')}>{['coffee', 'worship', 'music', 'community'].map((k) => <option key={k} value={k}>{t(k[0].toUpperCase() + k.slice(1))}</option>)}</select></label>
+    <div className="form-label">{t('Cover')}<BrandSelect label={t('Cover')} value={f.image_key} onChange={(v) => setF({ ...f, image_key: v })} options={['coffee', 'worship', 'music', 'community'].map((k) => [k, t(k[0].toUpperCase() + k.slice(1))])} /></div>
     {state === 'error' && <p role="alert" className="text-sm text-destructive sm:col-span-2">{t('We couldn’t create your crew. Please try again.')}</p>}
     <div className="sm:col-span-2"><button disabled={state === 'saving'} className="pill-button">{t('Create crew')}</button></div>
   </form>;

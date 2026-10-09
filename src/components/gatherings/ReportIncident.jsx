@@ -1,3 +1,4 @@
+import BrandSelect from '@/components/ui/BrandSelect';
 import { useState } from 'react';
 import { Flag } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
@@ -21,7 +22,7 @@ export default function ReportIncident({ event }) {
   if (!open) return <button onClick={() => setOpen(true)} className="mt-10 inline-flex min-h-11 items-center gap-2 text-xs text-muted-foreground underline"><Flag className="h-4 w-4" />{t('Report a concern')}</button>;
   return <form onSubmit={submit} className="mt-10 space-y-4 rounded-2xl border border-border bg-card p-5">
     <h3 className="font-heading text-xl">{t('Report a concern')}</h3>
-    <select className="form-select w-full" value={category} onChange={(e) => setCategory(e.target.value)}>{kinds.map(([k, l]) => <option key={k} value={k}>{t(l)}</option>)}</select>
+    <BrandSelect label={t('Category')} value={category} onChange={setCategory} options={kinds.map(([k, l]) => [k, t(l)])} />
     <textarea required minLength={10} maxLength={3000} rows={4} value={details} onChange={(e) => setDetails(e.target.value)} placeholder={t('Tell us what happened')} className="w-full rounded-lg border border-input bg-background px-3 py-3 text-base" />
     {state === 'error' && <p role="alert" className="text-sm text-destructive">{t('We couldn’t send your report. Please try again.')}</p>}
     <div className="flex gap-3"><button disabled={state === 'saving'} className="pill-button">{t('Send report')}</button><button type="button" onClick={() => setOpen(false)} className="min-h-11 text-sm underline">{t('Cancel')}</button></div>
