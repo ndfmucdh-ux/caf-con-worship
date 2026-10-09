@@ -7,7 +7,8 @@ import AdminGatherings from '@/components/admin/AdminGatherings';
 import AdminBookings from '@/components/admin/AdminBookings';
 import AdminWaitlist from '@/components/admin/AdminWaitlist';
 import AdminUsers from '@/components/admin/AdminUsers';
-const tabs = [['overview', 'Overview', AdminOverview], ['gatherings', 'Gatherings', AdminGatherings], ['bookings', 'Bookings', AdminBookings], ['waitlist', 'Waitlist', AdminWaitlist], ['users', 'Members', AdminUsers]];
+import AdminIncidents from '@/components/admin/AdminIncidents';
+const tabs = [['overview', 'Overview', AdminOverview], ['gatherings', 'Gatherings', AdminGatherings], ['bookings', 'Bookings', AdminBookings], ['waitlist', 'Waitlist', AdminWaitlist], ['users', 'Members', AdminUsers], ['incidents', 'Reports', AdminIncidents]];
 export default function Admin() {
   const { user } = useAuth();
   const { t } = useLanguage();
