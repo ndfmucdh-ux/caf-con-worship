@@ -394,5 +394,9 @@ const es = {
   'No matching crews yet. Start one for your city.': 'Aún no hay grupos que coincidan. Crea uno para tu ciudad.',
   'Start from a template': 'Empezar desde una plantilla', 'Delete template': 'Eliminar plantilla', 'Save this setup as a template': 'Guardar esta configuración como plantilla',
   'e.g. Friday worship night': 'ej. Noche de adoración del viernes', 'Save template': 'Guardar plantilla', 'Template saved.': 'Plantilla guardada.',
+  'Continue with Facebook': 'Continuar con Facebook', 'Continue with Apple': 'Continuar con Apple',
+  'Host rating': 'Calificación del anfitrión', '{n} reviews': '{n} reseñas', 'No reviews yet.': 'Aún no hay reseñas.',
+  'How was your host?': '¿Qué tal tu anfitrión?', 'Share a few words (optional)': 'Comparte unas palabras (opcional)',
+  'Submit review': 'Enviar reseña', 'Thank you for rating your host.': 'Gracias por calificar a tu anfitrión.',
 };
 export default es;
