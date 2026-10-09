@@ -14,6 +14,7 @@ import AdminCities from '@/pages/AdminCities';
 import Admin from '@/pages/Admin';
 import CheckoutSuccess from '@/pages/CheckoutSuccess';
 import Unsubscribe from '@/pages/Unsubscribe';
+import Account from '@/pages/Account';
 import GatheringDetail from '@/pages/GatheringDetail';
 import HostGathering from '@/pages/HostGathering';
 import MyGatherings from '@/pages/MyGatherings';
@@ -64,6 +65,7 @@ const AuthenticatedApp = () => {
         <Route path="/admin/cities" element={<AdminCities />} />
         <Route path="/checkout/success" element={<CheckoutSuccess />} />
         <Route path="/unsubscribe" element={<Unsubscribe />} />
+        <Route path="/account" element={<Account />} />
         <Route element={<ProtectedRoute unauthenticatedElement={<SignInRedirect />} />}>
           <Route path="/host" element={<HostGathering />} />
           <Route path="/my-gatherings" element={<MyGatherings />} />
