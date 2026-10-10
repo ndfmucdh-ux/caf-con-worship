@@ -2,11 +2,12 @@ import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Image } from '@/components/ui/image';
 import { brand } from '@/components/brand/brand';
+import HeroPhoto from '@/components/brand/HeroPhoto';
 import { useLanguage } from '@/i18n/LanguageContext';
 export default function Hero() {
   const { t } = useLanguage();
   return <section>
-    <div className="relative h-[340px] w-full overflow-hidden sm:h-[460px] lg:h-[560px]"><Image src={brand.hero} alt={t('A warm evening gathering with coffee, candlelight and worship')} className="absolute inset-0 block h-full w-full max-w-none object-cover" focalPointX={0.5} focalPointY={0.3} fetchPriority="high" /></div>
+    <HeroPhoto alt={t('A warm evening gathering with coffee, candlelight and worship')} className="h-[340px] w-full sm:h-[460px] lg:h-[560px]" />
     <div className="page-shell grid items-center gap-10 py-14 md:grid-cols-[1fr_280px]">
       <div>
         <h1 className="text-4xl leading-tight sm:text-6xl">{t('Gather with us')}</h1>
