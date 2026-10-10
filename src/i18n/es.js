@@ -435,6 +435,7 @@ const es = {
   'Everything you need to plan, share and welcome people to your gatherings.': 'Todo lo que necesitas para planear, compartir y recibir a la gente en tus encuentros.',
   'Hosting is free. On paid tickets, guests pay a small service fee and card processing is deducted from your sales. Free gatherings never cost you anything.': 'Organizar es gratis. En entradas pagadas, el invitado paga un pequeño cargo por servicio y el procesamiento de tarjeta se descuenta de tus ventas. Los encuentros gratuitos nunca te cuestan nada.',
   'Community, connection and presence. Worship, wellness, Bible studies, workshops and networking, all in one place.': 'Comunidad, conexión y presencia. Adoración, bienestar, estudios bíblicos, talleres y networking, todo en un solo lugar.',
+  'Upcoming gatherings': 'Próximos encuentros', 'View all': 'Ver todos',
   'Broadcast coach': 'Asesor de mensajes', 'For hosts: write warm messages to your guests.': 'Para anfitriones: escribe mensajes cálidos a tus invitados.',
 };
 export default es;
