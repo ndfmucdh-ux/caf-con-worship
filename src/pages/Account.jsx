@@ -15,7 +15,8 @@ export default function Account() {
     <div className="mt-8 divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card">
       <div className="flex min-h-12 items-center justify-between px-4"><span>{t('Language')}</span><LanguageToggle /></div>
       <Row to="/my-gatherings" label={t('My gatherings')} />
-      <Row to="/host" label={t('Host a gathering')} />
+      <Row to="/hosting" label={t('Hosting')} />
+      {user?.role === 'admin' && <Row to="/admin" label={t('Admin')} />}
       <Row to="/crews" label={t('Crews')} />
       <Row to="/membership" label={t('Membership')} />
       <Row to="/home#our-story" label={t('Our story')} />
