@@ -20,7 +20,15 @@
         "Coffee & conversation",
         "Worship nights",
         "Acoustic sessions",
-        "Community tables"
+        "Community tables",
+        "Bible studies",
+        "Wellness & fitness",
+        "Pilates & movement",
+        "Workshops & classes",
+        "Creative arts",
+        "Family & kids",
+        "Corporate gatherings",
+        "Business meetings"
       ],
       "default": "Coffee & conversation"
     },

@@ -12,7 +12,7 @@ export const brand = {
   guitar: BRAND_ROOT + '948f8f8ca_generated_image.png',
   candle: BRAND_ROOT + '67ad55fbf_generated_image.png',
 };
-export const categories = ['Coffee & conversation', 'Worship nights', 'Acoustic sessions', 'Community tables'];
+export const categories = ['Coffee & conversation', 'Worship nights', 'Acoustic sessions', 'Community tables', 'Bible studies', 'Wellness & fitness', 'Pilates & movement', 'Workshops & classes', 'Creative arts', 'Family & kids', 'Corporate gatherings', 'Business meetings'];
 export const covers = {
   coffee: brand.latte,
   worship: brand.candle,
