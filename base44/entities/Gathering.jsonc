@@ -75,6 +75,26 @@
       ],
       "default": "coffee"
     },
+    "cover_url": {
+      "type": "string"
+    },
+    "logo_url": {
+      "type": "string"
+    },
+    "sponsor_logos": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 8
+    },
+    "flyers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 4
+    },
     "status": {
       "type": "string",
       "enum": [

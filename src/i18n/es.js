@@ -430,6 +430,7 @@ const es = {
   'Wellness and fitness gatherings are not medical advice. Check with a health professional before starting any new physical activity.': 'Los encuentros de bienestar y ejercicio no son consejo médico. Consulta a un profesional de la salud antes de comenzar una nueva actividad física.',
   'Café con Worship merch': 'Tienda Café con Worship',
   'Mugs, tees and keepsakes for the community are on the way. Every purchase will help support local gatherings and future music scholarships.': 'Tazas, camisetas y recuerdos para la comunidad están en camino. Cada compra ayudará a apoyar encuentros locales y futuras becas de música.',
+  'Photos & branding': 'Fotos y marca', 'Cover photo': 'Foto de portada', 'Replaces the standard cover. Wide images look best.': 'Reemplaza la portada estándar. Las imágenes anchas se ven mejor.', 'Your logo': 'Tu logo', 'Sponsor logos': 'Logos de patrocinadores', 'Flyers': 'Volantes', 'Flyer': 'Volante', 'Up to 8.': 'Hasta 8.', 'Up to 4.': 'Hasta 4.', 'Upload': 'Subir', 'Remove': 'Quitar', 'Sponsored by': 'Patrocinado por', 'Sponsor logo': 'Logo del patrocinador',
   'Broadcast coach': 'Asesor de mensajes', 'For hosts: write warm messages to your guests.': 'Para anfitriones: escribe mensajes cálidos a tus invitados.',
 };
 export default es;
