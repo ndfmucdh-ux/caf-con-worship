@@ -11,7 +11,7 @@ export default function TabBar() {
     { name: 'My gatherings', short: 'Mine', to: '/my-gatherings', icon: Ticket },
     { name: 'Host', to: '/host', icon: Plus, center: true },
     ...(user?.role === 'admin' ? [{ name: 'Admin', to: '/admin', icon: ShieldCheck, match: (p) => p.startsWith('/admin') }] : []),
-    { name: 'Assistants', short: 'Help', to: '/assistants', icon: Sparkles },
+    { name: 'Hosting', to: '/hosting', icon: Sparkles },
     { name: 'Account', to: '/account', icon: CircleUser },
   ];
   return <nav aria-label={t('Main navigation')} className="fixed inset-x-0 bottom-0 z-30 border-t border-border/60 bg-background/85 backdrop-blur-xl backdrop-saturate-150 lg:hidden" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>

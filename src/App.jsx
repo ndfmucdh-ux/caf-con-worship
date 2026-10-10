@@ -22,6 +22,7 @@ import GatheringDetail from '@/pages/GatheringDetail';
 import HostGathering from '@/pages/HostGathering';
 import MyGatherings from '@/pages/MyGatherings';
 import Policies from '@/pages/Policies';
+import Hosting from '@/pages/Hosting';
 import Merch from '@/pages/Merch';
 import Login from '@/pages/Login';
 import Register from '@/pages/Register';
@@ -78,6 +79,7 @@ const AuthenticatedApp = () => {
         <Route element={<ProtectedRoute unauthenticatedElement={<SignInRedirect />} />}>
           <Route path="/host" element={<HostGathering />} />
           <Route path="/my-gatherings" element={<MyGatherings />} />
+          <Route path="/hosting" element={<Hosting />} />
           <Route path="/admin" element={<Admin />} />
           <Route path="/assistants" element={<Assistants />} />
         </Route>

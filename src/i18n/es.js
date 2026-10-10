@@ -431,6 +431,9 @@ const es = {
   'Café con Worship merch': 'Tienda Café con Worship',
   'Mugs, tees and keepsakes for the community are on the way. Every purchase will help support local gatherings and future music scholarships.': 'Tazas, camisetas y recuerdos para la comunidad están en camino. Cada compra ayudará a apoyar encuentros locales y futuras becas de música.',
   'Photos & branding': 'Fotos y marca', 'Cover photo': 'Foto de portada', 'Replaces the standard cover. Wide images look best.': 'Reemplaza la portada estándar. Las imágenes anchas se ven mejor.', 'Your logo': 'Tu logo', 'Sponsor logos': 'Logos de patrocinadores', 'Flyers': 'Volantes', 'Flyer': 'Volante', 'Up to 8.': 'Hasta 8.', 'Up to 4.': 'Hasta 4.', 'Upload': 'Subir', 'Remove': 'Quitar', 'Sponsored by': 'Patrocinado por', 'Sponsor logo': 'Logo del patrocinador',
+  'Hosting': 'Anfitrión', 'Host hub': 'Centro del anfitrión', 'Hosting.': 'Anfitrión.', 'My hosted gatherings': 'Mis encuentros organizados',
+  'Everything you need to plan, share and welcome people to your gatherings.': 'Todo lo que necesitas para planear, compartir y recibir a la gente en tus encuentros.',
+  'Hosting is free. On paid tickets, guests pay a small service fee and card processing is deducted from your sales. Free gatherings never cost you anything.': 'Organizar es gratis. En entradas pagadas, el invitado paga un pequeño cargo por servicio y el procesamiento de tarjeta se descuenta de tus ventas. Los encuentros gratuitos nunca te cuestan nada.',
   'Broadcast coach': 'Asesor de mensajes', 'For hosts: write warm messages to your guests.': 'Para anfitriones: escribe mensajes cálidos a tus invitados.',
 };
 export default es;

@@ -5,7 +5,8 @@ export const brand = {
   mark: BRAND_ROOT + 'cfda1e87b_CafeconWorship-13.png',
   lightMark: BRAND_ROOT + '3a2e6c8c1_CafeconWorship-14.png',
   pattern: BRAND_ROOT + 'b4983bebe_CafeconWorship-27.png',
-  hero: BRAND_ROOT + '7a1901824_Image10-9-26at359AM.png',
+  hero: BRAND_ROOT + '0fc2e7d55_generated_image.png',
+  communityCover: BRAND_ROOT + '7a1901824_Image10-9-26at359AM.png',
   taglinePrimary: { espresso: BRAND_ROOT + '62f3cbfa1_CafeconWorship-17.png', latte: BRAND_ROOT + '3d52fed1d_CafeconWorship-18.png', terracotta: BRAND_ROOT + '51389aa9c_CafeconWorship-19.png', olive: BRAND_ROOT + 'e1a10981a_CafeconWorship-20.png' },
   taglineSecondary: { espresso: BRAND_ROOT + '1283a86d7_CafeconWorship-21.png', latte: BRAND_ROOT + '67897b19b_CafeconWorship-22.png', terracotta: BRAND_ROOT + '2f22fe196_CafeconWorship-23.png', olive: BRAND_ROOT + 'dba06c24e_CafeconWorship-24.png' },
   latte: BRAND_ROOT + 'a41fd3066_generated_image.png',
@@ -17,7 +18,7 @@ export const covers = {
   coffee: brand.latte,
   worship: brand.candle,
   music: brand.guitar,
-  community: brand.hero,
+  community: brand.communityCover,
 };
 export const coverNames = { coffee: 'Coffee', worship: 'Worship', music: 'Music', community: 'Community' };
 export const dateLabel = (event, locale = 'en-US', options = { month: 'short', day: 'numeric', weekday: 'short' }) => new Intl.DateTimeFormat(locale, { ...options, timeZone: event.timezone || 'UTC' }).format(new Date(event.starts_at));
