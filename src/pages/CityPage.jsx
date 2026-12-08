@@ -11,7 +11,7 @@ export default function CityPage() {
   const cityQ = useQuery({ queryKey: ['city', slug], queryFn: async () => (await base44.entities.City.filter({ slug }, { limit: 1 })).items[0] || null });
   const city = cityQ.data;
   const open = city && city.status !== 'dark';
-  const liveQ = useQuery({ queryKey: ['live-cities'], enabled: !!city && !open, queryFn: async () => (await base44.entities.City.filter({ status: { $in: ['live', 'dense'] } }, { limit: 10 })).items });
+  const liveQ = useQuery({ queryKey: ['live-cities'], enabled: !!city && !open, queryFn: async () => (await base44.entities.City.filter({ status: { $in: ['live', 'dense'] } }, { limit: 10 })).items, staleTime: 60_000 });
   const eventsQ = useQuery({ queryKey: ['city-events', slug], enabled: !!open, queryFn: async () => (await base44.entities.Gathering.filter({ city: city.nameEn, status: 'published', starts_at: { $gte: new Date().toISOString() } }, { sort: 'starts_at', limit: 50 })).items });
   return <div className="page-shell py-12 sm:py-16"><QueryState loading={cityQ.isPending} error={cityQ.isError} retry={cityQ.refetch}>
     {!city ? <h1 className="font-heading text-3xl">{t('This city isn’t here yet.')}</h1> : <>

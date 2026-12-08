@@ -16,7 +16,7 @@ export default function GatheringBrowser({ category, setCategory }) {
   const [view, setView] = useState('list');
   const [day, setDay] = useState('');
   const dk = (s) => { const d = new Date(s); return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`; };
-  const query = useQuery({ queryKey: ['gatherings'], queryFn: () => base44.entities.Gathering.filter({ status: 'published' }, 'starts_at', 500) });
+  const query = useQuery({ queryKey: ['gatherings'], queryFn: () => base44.entities.Gathering.filter({ status: 'published' }, 'starts_at', 500), staleTime: 60_000 });
   const upcoming = (query.data || []).filter((event) => new Date(event.starts_at) > new Date());
   const matched = upcoming.filter((event) => (category === 'All gatherings' || event.category === category) && (!city || event.city === city) && `${event.title} ${event.description} ${event.city} ${event.host_name}`.toLowerCase().includes(search.toLowerCase()));
   const events = day ? matched.filter((e) => dk(e.starts_at) === day) : matched;

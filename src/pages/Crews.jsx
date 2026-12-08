@@ -15,7 +15,7 @@ export default function Crews() {
   const qc = useQueryClient();
   const [creating, setCreating] = useState(false);
   const [busy, setBusy] = useState('');
-  const crews = useQuery({ queryKey: ['crews'], queryFn: async () => (await base44.entities.Crew.filter({}, { sort: '-created_date', limit: 50 })).items });
+  const crews = useQuery({ queryKey: ['crews'], queryFn: async () => (await base44.entities.Crew.filter({}, { sort: '-created_date', limit: 50 })).items, staleTime: 60_000 });
   const counts = useQuery({ queryKey: ['crew-counts'], queryFn: async () => Object.fromEntries((await base44.entities.CrewMember.aggregate({ groupBy: 'crew_id' })).rows.map((r) => [r.crew_id, r.count])) });
   const mine = useQuery({ queryKey: ['my-crews', user?.id], enabled: !!user, queryFn: async () => (await base44.entities.CrewMember.filter({ created_by_id: user.id }, { limit: 200 })).items });
   const refresh = () => ['crews', 'crew-counts', 'my-crews', 'crew-suggest'].forEach((k) => qc.invalidateQueries({ queryKey: [k] }));
