@@ -1,0 +1,62 @@
+{
+  "name": "BillingEvent",
+  "type": "object",
+  "properties": {
+    "type": {
+      "type": "string",
+      "enum": [
+        "payment_succeeded",
+        "payment_failed",
+        "cancellation",
+        "downgraded",
+        "refund",
+        "subscription_started"
+      ]
+    },
+    "user_id": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "plan_key": {
+      "type": "string"
+    },
+    "amount_cents": {
+      "type": "number",
+      "default": 0
+    },
+    "note": {
+      "type": "string",
+      "maxLength": 300
+    },
+    "stripe_ref": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "type"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

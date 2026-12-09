@@ -57,6 +57,13 @@
       "type": "number",
       "default": 0
     },
+    "vendor_fee_cents": {
+      "type": "number",
+      "default": 0
+    },
+    "vendor_spots": {
+      "type": "number"
+    },
     "waiver_en": {
       "type": "string",
       "maxLength": 5000

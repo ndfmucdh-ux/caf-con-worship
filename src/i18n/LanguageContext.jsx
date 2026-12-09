@@ -1,5 +1,7 @@
 import { createContext, useContext, useEffect, useState } from 'react';
-import es from '@/i18n/es';
+import es0 from '@/i18n/es';
+import es2 from '@/i18n/es2';
+const es = { ...es0, ...es2 };
 
 const LanguageContext = createContext({ lang: 'en', setLang: () => {}, t: (s) => s, locale: 'en-US' });
 

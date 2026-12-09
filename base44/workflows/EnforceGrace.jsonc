@@ -1,0 +1,43 @@
+{
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "scheduled",
+      "events": [],
+      "schedule_mode": "recurring",
+      "cron_expression": "0 * * * *",
+      "one_time_date": null,
+      "timezone": "America/Detroit",
+      "interval_value": null,
+      "interval_unit": null,
+      "interval_anchor": null,
+      "ends_type": "never",
+      "ends_on_date": null,
+      "ends_after_count": null
+    }
+  },
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "enforce_grace",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "enforce": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "enforceGrace"
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Downgrade unpaid memberships"
+          }
+        }
+      }
+    ]
+  },
+  "description": "Hourly: memberships unpaid after the grace period are cancelled and switch to the free plan",
+  "name": "Membership grace period"
+}

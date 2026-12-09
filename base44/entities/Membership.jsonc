@@ -6,11 +6,23 @@
       "type": "string"
     },
     "plan": {
+      "type": "string"
+    },
+    "audience": {
       "type": "string",
       "enum": [
-        "regular",
-        "patron"
-      ]
+        "member",
+        "vendor"
+      ],
+      "default": "member"
+    },
+    "interval": {
+      "type": "string",
+      "enum": [
+        "month",
+        "year"
+      ],
+      "default": "month"
     },
     "status": {
       "type": "string",
@@ -28,6 +40,13 @@
     "current_period_end": {
       "type": "string",
       "format": "date-time"
+    },
+    "grace_until": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "user_email": {
+      "type": "string"
     },
     "stripe_customer_id": {
       "type": "string"
