@@ -22,6 +22,7 @@ export default async function(req) {
     const commission = Math.round(amount * (Number(settings.vendor_commission_pct) || 0) / 100);
     const vb = await db.VendorBooking.create({ gathering_id: g.id, host_id: g.created_by_id, vendor_user_id: user.id, vendor_email: user.email, business_name: businessName.trim().slice(0, 120), amount_cents: amount, commission_cents: commission, host_net_cents: amount - commission, status: 'pending' });
     const { items: acct } = await db.ConnectAccount.filter({ user_id: g.created_by_id, charges_enabled: true }, { limit: 1 });
+    if (!acct[0]) { await db.VendorBooking.delete(vb.id); return Response.json({ error: 'This host has not set up payouts yet' }, { status: 400 }); }
     const stripe = new Stripe(secrets.get('STRIPE_SECRET_KEY'));
     const base = baseUrl(origin);
     const session = await stripe.checkout.sessions.create({
