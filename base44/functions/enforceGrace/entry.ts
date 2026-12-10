@@ -6,6 +6,8 @@ import { secrets } from 'base44:runtime';
 export default async function(req) {
   try {
     const base44 = createClientFromRequest(req);
+    const user = await base44.auth.me();
+    if (user?.role !== 'admin') return Response.json({ error: 'Forbidden' }, { status: 403 });
     const stripe = new Stripe(secrets.get('STRIPE_SECRET_KEY'));
     const db = base44.asServiceRole.entities;
     const { items } = await db.Membership.filter({ status: 'past_due', grace_until: { $lt: new Date().toISOString() } }, { limit: 200 });
