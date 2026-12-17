@@ -1,6 +1,6 @@
 import { secrets } from 'base44:runtime';
 
-const APP = 'https://cafe-worship-connect.base44.app';
+const APP = 'https://cafeconworshipconnect.com';
 
 // Sends a bilingual message to one booking in its locale. Email always; SMS when Twilio is configured.
 export async function notifyBooking(base44, booking, msg) {

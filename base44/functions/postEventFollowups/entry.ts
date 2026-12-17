@@ -1,7 +1,7 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.52';
 import { notifyBooking } from '../../shared/notify.ts';
 
-const APP = 'https://cafe-worship-connect.base44.app';
+const APP = 'https://cafeconworshipconnect.com';
 const H = 3600000;
 
 // mode "no_show": we-missed-you note + this city's crews. mode "feedback": thank-you + rate your host.

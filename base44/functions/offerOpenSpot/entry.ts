@@ -1,7 +1,7 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.52';
 import { patronEmails } from '../../shared/patrons.ts';
 
-const APP = 'https://cafe-worship-connect.base44.app';
+const APP = 'https://cafeconworshipconnect.com';
 
 // When a paid spot frees up, tell the host's followers. tier "patron" goes first, "rest" later.
 export default async function(req) {

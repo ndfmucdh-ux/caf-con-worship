@@ -1,6 +1,6 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.52';
 
-const APP = 'https://cafe-worship-connect.base44.app';
+const APP = 'https://cafeconworshipconnect.com';
 
 // Emails every admin when a new report comes in. Safety and harassment reports are flagged urgent.
 export default async function(req) {

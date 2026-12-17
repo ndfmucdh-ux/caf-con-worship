@@ -1,7 +1,7 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.52';
 import { patronEmails } from '../../shared/patrons.ts';
 
-const APP = 'https://cafe-worship-connect.base44.app';
+const APP = 'https://cafeconworshipconnect.com';
 
 // tier "patron" emails Patron members first; tier "rest" emails everyone else still waiting.
 export default async function(req) {
