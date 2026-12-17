@@ -28,5 +28,9 @@ export default {
   'Vendor spot': 'Espacio para vendors', 'Offer your products or services at this gathering for a one-time fee of {price}.': 'Ofrece tus productos o servicios en este gathering por un pago único de {price}.', 'Business name': 'Nombre del negocio', 'Reserve vendor spot': 'Reservar espacio',
   'Automatic payouts': 'Pagos automáticos', 'You are connected. Ticket sales are split automatically and your share goes straight to your bank.': 'Estás conectado. Las ventas se dividen automáticamente y tu parte va directo a tu banco.',
   'Connect your bank through Stripe so ticket sales are split automatically and your share is sent directly to you.': 'Conecta tu banco con Stripe para que las ventas de boletos se dividan automáticamente y tu parte te llegue directo.',
+  'active': 'activo', 'past_due': 'pago vencido', 'canceled': 'cancelado', 'going': 'asistiré', 'member': 'miembro', 'vendor': 'vendor',
+  'Upcoming': 'Próximos', 'Past gatherings': 'Gatherings pasados', 'View': 'Ver', 'Status': 'Estado', 'Gathering': 'Gathering', 'Category': 'Categoría',
+  'Platform': 'Plataforma', 'Renews': 'Se renueva', 'Cancels at period end': 'Se cancela al final del período', 'Payouts active': 'Pagos activos', 'Setup incomplete': 'Configuración incompleta',
+  'Memberships and vendor plans': 'Membresías y planes de vendors', 'Hosts with payout accounts': 'Organizadores con cuenta de pagos', 'Loading…': 'Cargando…',
   'Open payout dashboard': 'Abrir panel de pagos', 'Finish setup': 'Terminar configuración', 'Connect payouts': 'Conectar pagos',
 };

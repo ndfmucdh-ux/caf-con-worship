@@ -21,7 +21,7 @@ export default function AdminPartners() {
   const accounts = useQuery({ queryKey: ['admin-connect'], queryFn: async () => (await base44.entities.ConnectAccount.list({ sort: '-created_date', limit: 100 })).items });
   return <div className="space-y-6">
     <Block title="Vendor spot payments" q={vendors} empty="No vendor payments yet." row={(v) => <><span>{v.business_name} · <span className="text-muted-foreground">{v.vendor_email}</span></span><span>{usd(v.amount_cents)} · {t('Platform')} {usd(v.commission_cents)} · {t('Host')} {usd(v.host_net_cents)} · {t(v.status)}</span></>} />
-    <Block title="Memberships and vendor plans" q={members} empty="No paid memberships yet." row={(m) => <><span>{m.user_email || m.user_id} · <span className="text-muted-foreground">{m.plan} ({m.audience})</span></span><span>{t(m.status)} · {t('Renews')} {day(m.current_period_end)}{m.cancel_at_period_end ? ` · ${t('Cancels at period end')}` : ''}</span></>} />
+    <Block title="Memberships and vendor plans" q={members} empty="No paid memberships yet." row={(m) => <><span>{m.user_email || m.user_id} · <span className="text-muted-foreground">{m.plan} ({t(m.audience)})</span></span><span>{t(m.status)} · {t('Renews')} {day(m.current_period_end)}{m.cancel_at_period_end ? ` · ${t('Cancels at period end')}` : ''}</span></>} />
     <Block title="Hosts with payout accounts" q={accounts} empty="No host has connected a bank account yet." row={(a) => <><span className="text-muted-foreground">{a.user_id}</span><span>{a.charges_enabled && a.payouts_enabled ? t('Payouts active') : t('Setup incomplete')}</span></>} />
   </div>;
 }
