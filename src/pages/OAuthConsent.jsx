@@ -3,6 +3,7 @@ import { appParams } from "@/lib/app-params";
 import { Button } from "@/components/ui/button";
 import { ShieldCheck, Loader2 } from "lucide-react";
 import AuthLayout from "@/components/AuthLayout";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 // App-side OAuth consent page for the app's MCP server. The platform redirects
 // AI clients here (see base44/mcp/config.json `consent_path`) with an opaque
@@ -12,6 +13,7 @@ import AuthLayout from "@/components/AuthLayout";
 // Do not change the fetch calls, headers, or the `ctx` handle handling — styling
 // and copy are safe to edit.
 export default function OAuthConsent() {
+  const { t } = useLanguage();
   const ctx = new URLSearchParams(window.location.search).get("ctx");
   const [info, setInfo] = useState(null);
   const [checking, setChecking] = useState(true);
@@ -139,21 +141,21 @@ export default function OAuthConsent() {
       <AuthLayout icon={ShieldCheck} title="Authorize access">
         <div className="flex items-center justify-center py-6 text-muted-foreground">
           <Loader2 className="w-5 h-5 mr-2 animate-spin" aria-hidden="true" />
-          Loading…
+          {t("Loading…")}
         </div>
       </AuthLayout>
     );
   }
 
-  const client = (info && info.client_name) || "An AI client";
-  const appName = (info && info.app_name) || "this app";
+  const client = (info && info.client_name) || t("An AI client");
+  const appName = (info && info.app_name) || t("this app");
 
   if (decided) {
     return (
       <AuthLayout
         icon={ShieldCheck}
         title={decided === "approve" ? "Access granted" : "Access denied"}
-        subtitle={`You can return to ${client} and close this window.`}
+        subtitle={t("You can return to {client} and close this window.", { client })}
       />
     );
   }
@@ -165,7 +167,7 @@ export default function OAuthConsent() {
     return (
       <AuthLayout icon={ShieldCheck} title="Reconnect required">
         <div className="p-3 rounded-lg bg-destructive/10 text-destructive text-sm">
-          {reconnect}
+          {t(reconnect)}
         </div>
       </AuthLayout>
     );
@@ -178,7 +180,7 @@ export default function OAuthConsent() {
     return (
       <AuthLayout icon={ShieldCheck} title="Authorize access">
         <div className="p-3 rounded-lg bg-destructive/10 text-destructive text-sm">
-          {error}
+          {t(error)}
         </div>
       </AuthLayout>
     );
@@ -190,16 +192,16 @@ export default function OAuthConsent() {
     <AuthLayout
       icon={ShieldCheck}
       title="Authorize access"
-      subtitle={`${client} wants to access ${appName} on your behalf`}
+      subtitle={t("{client} wants to access {app} on your behalf", { client, app: appName })}
     >
       {error && (
         <div className="mb-4 p-3 rounded-lg bg-destructive/10 text-destructive text-sm">
-          {error}
+          {t(error)}
         </div>
       )}
 
       <p className="text-sm font-medium text-foreground mb-2">
-        {tools.length ? `It will be able to use these tools in ${appName}:` : "No tools requested"}
+        {tools.length ? t("It will be able to use these tools in {app}:", { app: appName }) : t("No tools requested")}
       </p>
       {tools.length > 0 && (
         <ul className="space-y-2 text-sm mb-6">
@@ -223,7 +225,7 @@ export default function OAuthConsent() {
           disabled={submitting}
           onClick={() => respond("deny")}
         >
-          Deny
+          {t("Deny")}
         </Button>
         <Button
           className="flex-1 h-12 font-medium"
@@ -231,7 +233,7 @@ export default function OAuthConsent() {
           onClick={() => respond("approve")}
         >
           {submitting ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : null}
-          Approve
+          {t("Approve")}
         </Button>
       </div>
     </AuthLayout>
