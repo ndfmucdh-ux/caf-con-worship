@@ -14,4 +14,4 @@ export async function getSettings(db) {
 }
 
 export const CANONICAL_ORIGINS = ['https://cafeconworshipconnect.com', 'https://cafe-worship-connect.base44.app'];
-export const baseUrl = (origin) => (CANONICAL_ORIGINS.includes(origin) ? origin : CANONICAL_ORIGINS[0]);
+export const baseUrl = (_origin) => CANONICAL_ORIGINS[0];

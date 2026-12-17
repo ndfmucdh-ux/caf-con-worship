@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
@@ -7,11 +7,13 @@ import { Label } from "@/components/ui/label";
 import { Lock, Loader2, AlertTriangle } from "lucide-react";
 import AuthLayout from "@/components/AuthLayout";
 import { useLanguage } from "@/i18n/LanguageContext";
+import { redirectToCustomDomain } from "@/lib/customDomain";
 
 export default function ResetPassword() {
   const { t } = useLanguage();
   const [searchParams] = useSearchParams();
   const resetToken = searchParams.get("token");
+  useEffect(() => { redirectToCustomDomain(); }, []);
 
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");

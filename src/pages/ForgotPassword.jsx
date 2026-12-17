@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Mail, ArrowLeft, Loader2 } from "lucide-react";
 import AuthLayout from "@/components/AuthLayout";
 import { useLanguage } from "@/i18n/LanguageContext";
+import { redirectToCustomDomain } from "@/lib/customDomain";
 
 export default function ForgotPassword() {
   const { t } = useLanguage();
@@ -16,6 +17,7 @@ export default function ForgotPassword() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (redirectToCustomDomain()) return;
     setLoading(true);
     try {
       await base44.auth.resetPasswordRequest(email);
