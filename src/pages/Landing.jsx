@@ -8,7 +8,7 @@ import { useLanguage } from '@/i18n/LanguageContext';
 export default function Landing() {
   const { t } = useLanguage();
   return <main className="relative h-[100svh] w-full overflow-hidden bg-espresso">
-    <HeroPhoto src="https://media.base44.com/images/public/6ac83a652f567b9db015c10f/52b2fde63f85f79389ce32f5c751855f_generated_image.png" alt={t('A warm evening gathering with coffee, candlelight and worship')} className="!absolute inset-0" />
+    <HeroPhoto src="https://media.base44.com/images/public/6ac83a652f567b9db015c10f/7990cb82671918bbfef619c5da695926_generated_image.png" alt={t('A warm evening gathering with coffee, candlelight and worship')} className="!absolute inset-0" />
     <div className="absolute inset-0 bg-espresso/35" />
     <div className="absolute right-5 top-5 z-20"><LanguageToggle light /></div>
     <div className="absolute inset-0 flex items-center justify-center px-8"><div className="relative -mt-16 flex h-64 w-64 items-center justify-center sm:h-80 sm:w-80"><Image src={brand.taglinePrimary.latte} alt="Café con Worship — Good people, greater presence" fittingType="fit" className="absolute h-[125%] w-[125%] max-w-none object-contain drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)]" /></div></div>
