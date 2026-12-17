@@ -28,6 +28,8 @@ import Login from '@/pages/Login';
 import Register from '@/pages/Register';
 import ForgotPassword from '@/pages/ForgotPassword';
 import ResetPassword from '@/pages/ResetPassword';
+import Mfa from '@/pages/Mfa';
+import OAuthConsent from '@/pages/OAuthConsent';
 import ProtectedRoute from '@/components/ProtectedRoute';
 import { LanguageProvider } from '@/i18n/LanguageContext';
 import SiteLayout from '@/components/navigation/SiteLayout';
@@ -63,6 +65,8 @@ const AuthenticatedApp = () => {
       <Route path="/register" element={<Register />} />
       <Route path="/forgot-password" element={<ForgotPassword />} />
       <Route path="/reset-password" element={<ResetPassword />} />
+      <Route path="/mfa" element={<Mfa />} />
+      <Route path="/oauth/consent" element={<OAuthConsent />} />
       <Route path="/" element={<Landing />} />
       <Route element={<SiteLayout />}>
         <Route path="/home" element={<Home />} />

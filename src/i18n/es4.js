@@ -1,0 +1,18 @@
+export default {
+  'Dashboard': 'Panel',
+  'Live': 'En vivo',
+  'Updated': 'Actualizado',
+  'Total earnings': 'Ganancias totales',
+  'Commissions, fees and subscriptions': 'Comisiones, tarifas y suscripciones',
+  'Paid to hosts': 'Pagado a anfitriones',
+  'Processing': 'En proceso',
+  'Earnings per week': 'Ganancias por semana',
+  'Attendance per week': 'Asistencia por semana',
+  'Earnings': 'Ganancias',
+  'Tickets': 'Boletos',
+  'RSVPs': 'Confirmaciones',
+  'Payouts and vendors': 'Pagos y proveedores',
+  'Ticket proceeds owed to hosts': 'Ingresos de boletos para anfitriones',
+  'Vendor payments to hosts': 'Pagos de proveedores a anfitriones',
+  'Refunded tickets': 'Boletos reembolsados',
+};
