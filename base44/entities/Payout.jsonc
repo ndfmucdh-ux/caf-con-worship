@@ -2,67 +2,32 @@
   "name": "Payout",
   "type": "object",
   "properties": {
-    "host_id": {
-      "type": "string"
-    },
-    "host_name": {
-      "type": "string"
-    },
-    "amount_cents": {
-      "type": "number"
-    },
+    "host_id": { "type": "string" },
+    "host_name": { "type": "string" },
+    "gathering_id": { "type": "string" },
+    "amount_cents": { "type": "number" },
     "status": {
       "type": "string",
-      "enum": [
-        "processing",
-        "paid"
-      ],
+      "enum": ["pending", "processing", "paid", "paused", "failed", "reversed"],
       "default": "paid"
     },
-    "method": {
-      "type": "string",
-      "maxLength": 120
-    },
-    "note": {
-      "type": "string",
-      "maxLength": 500
-    },
-    "paid_at": {
-      "type": "string",
-      "format": "date-time"
-    }
+    "method": { "type": "string", "maxLength": 120 },
+    "stripe_transfer_id": { "type": "string" },
+    "approved_by_admin_id": { "type": "string" },
+    "booking_ids": { "type": "array", "items": { "type": "string" } },
+    "note": { "type": "string", "maxLength": 500 },
+    "paid_at": { "type": "string", "format": "date-time" }
   },
-  "required": [
-    "host_id",
-    "amount_cents"
-  ],
+  "required": ["host_id", "amount_cents"],
   "rls": {
     "read": {
       "$or": [
-        {
-          "data.host_id": "{{user.id}}"
-        },
-        {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
+        { "data.host_id": "{{user.id}}" },
+        { "user_condition": { "role": "admin" } }
       ]
     },
-    "create": {
-      "user_condition": {
-        "role": "admin"
-      }
-    },
-    "update": {
-      "user_condition": {
-        "role": "admin"
-      }
-    },
-    "delete": {
-      "user_condition": {
-        "role": "admin"
-      }
-    }
+    "create": { "user_condition": { "role": "admin" } },
+    "update": { "user_condition": { "role": "admin" } },
+    "delete": { "user_condition": { "role": "admin" } }
   }
 }

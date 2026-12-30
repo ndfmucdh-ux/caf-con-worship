@@ -1,0 +1,25 @@
+{
+  "name": "DisputeCase",
+  "type": "object",
+  "properties": {
+    "stripe_dispute_id": { "type": "string" },
+    "stripe_charge_id": { "type": "string" },
+    "stripe_payment_intent_id": { "type": "string" },
+    "booking_id": { "type": "string" },
+    "gathering_id": { "type": "string" },
+    "host_id": { "type": "string" },
+    "amount_cents": { "type": "number", "default": 0 },
+    "reason": { "type": "string" },
+    "status": { "type": "string", "default": "needs_response" },
+    "evidence_due_by": { "type": "string", "format": "date-time" },
+    "is_early_fraud_warning": { "type": "boolean", "default": false },
+    "admin_note": { "type": "string", "maxLength": 2000 }
+  },
+  "required": ["stripe_charge_id", "status"],
+  "rls": {
+    "read": { "user_condition": { "role": "admin" } },
+    "create": { "user_condition": { "role": "admin" } },
+    "update": { "user_condition": { "role": "admin" } },
+    "delete": { "user_condition": { "role": "admin" } }
+  }
+}

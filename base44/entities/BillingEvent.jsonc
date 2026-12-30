@@ -10,53 +10,28 @@
         "cancellation",
         "downgraded",
         "refund",
-        "subscription_started"
+        "refund_requested",
+        "subscription_started",
+        "payout_released",
+        "payout_paused",
+        "dispute_created",
+        "dispute_updated",
+        "dispute_closed",
+        "fraud_warning"
       ]
     },
-    "user_id": {
-      "type": "string"
-    },
-    "email": {
-      "type": "string"
-    },
-    "plan_key": {
-      "type": "string"
-    },
-    "amount_cents": {
-      "type": "number",
-      "default": 0
-    },
-    "note": {
-      "type": "string",
-      "maxLength": 300
-    },
-    "stripe_ref": {
-      "type": "string"
-    }
+    "user_id": { "type": "string" },
+    "email": { "type": "string" },
+    "plan_key": { "type": "string" },
+    "amount_cents": { "type": "number", "default": 0 },
+    "note": { "type": "string", "maxLength": 500 },
+    "stripe_ref": { "type": "string" }
   },
-  "required": [
-    "type"
-  ],
+  "required": ["type"],
   "rls": {
-    "read": {
-      "user_condition": {
-        "role": "admin"
-      }
-    },
-    "create": {
-      "user_condition": {
-        "role": "admin"
-      }
-    },
-    "update": {
-      "user_condition": {
-        "role": "admin"
-      }
-    },
-    "delete": {
-      "user_condition": {
-        "role": "admin"
-      }
-    }
+    "read": { "user_condition": { "role": "admin" } },
+    "create": { "user_condition": { "role": "admin" } },
+    "update": { "user_condition": { "role": "admin" } },
+    "delete": { "user_condition": { "role": "admin" } }
   }
 }

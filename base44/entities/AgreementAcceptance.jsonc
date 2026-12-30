@@ -1,0 +1,38 @@
+{
+  "name": "AgreementAcceptance",
+  "type": "object",
+  "properties": {
+    "user_id": { "type": "string" },
+    "user_email": { "type": "string", "format": "email" },
+    "role_applied": {
+      "type": "string",
+      "enum": ["host", "business_partner", "both", "attendee"],
+      "default": "host"
+    },
+    "agreement_type": {
+      "type": "string",
+      "enum": [
+        "statement_of_faith_covenant",
+        "host_agreement",
+        "partner_agreement",
+        "terms_of_service",
+        "refund_policy"
+      ],
+      "default": "statement_of_faith_covenant"
+    },
+    "agreement_version": { "type": "string", "maxLength": 40 },
+    "accepted_at": { "type": "string", "format": "date-time" }
+  },
+  "required": ["user_id", "user_email", "agreement_type", "agreement_version", "accepted_at"],
+  "rls": {
+    "read": {
+      "$or": [
+        { "data.user_id": "{{user.id}}" },
+        { "user_condition": { "role": "admin" } }
+      ]
+    },
+    "create": { "data.user_id": "{{user.id}}" },
+    "update": { "user_condition": { "role": "admin" } },
+    "delete": { "user_condition": { "role": "admin" } }
+  }
+}

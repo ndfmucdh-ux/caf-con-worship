@@ -2,64 +2,27 @@
   "name": "PlatformSettings",
   "type": "object",
   "properties": {
-    "key": {
-      "type": "string",
-      "default": "main"
-    },
-    "commission_pct": {
-      "type": "number",
-      "default": 15,
-      "minimum": 0,
-      "maximum": 100
-    },
-    "consumer_fee_enabled": {
-      "type": "boolean",
-      "default": true
-    },
-    "processing_to_host": {
-      "type": "boolean",
-      "default": true
-    },
-    "members_waive_service_fee": {
-      "type": "boolean",
-      "default": true
-    },
-    "grace_days": {
-      "type": "number",
-      "default": 7,
-      "minimum": 0,
-      "maximum": 60
-    },
-    "vendor_payments_enabled": {
-      "type": "boolean",
-      "default": false
-    },
-    "vendor_commission_pct": {
-      "type": "number",
-      "default": 0,
-      "minimum": 0,
-      "maximum": 100
-    }
+    "key": { "type": "string", "default": "main" },
+    "commission_pct": { "type": "number", "default": 10, "minimum": 0, "maximum": 100 },
+    "consumer_fee_enabled": { "type": "boolean", "default": true },
+    "processing_to_host": { "type": "boolean", "default": true },
+    "members_waive_service_fee": { "type": "boolean", "default": true },
+    "grace_days": { "type": "number", "default": 7, "minimum": 0, "maximum": 60 },
+    "vendor_payments_enabled": { "type": "boolean", "default": false },
+    "vendor_commission_pct": { "type": "number", "default": 0, "minimum": 0, "maximum": 100 },
+    "landing_video_url": { "type": "string" },
+    "covenant_version": { "type": "string", "default": "v2027.1" },
+    "payout_delay_business_days": { "type": "number", "default": 4, "minimum": 1, "maximum": 30 },
+    "new_host_sales_limit_cents": { "type": "number", "default": 250000, "minimum": 0 },
+    "manual_payout_approval_required": { "type": "boolean", "default": true },
+    "require_host_approval_for_paid": { "type": "boolean", "default": true },
+    "stripe_radar_enabled": { "type": "boolean", "default": true }
   },
-  "required": [
-    "key"
-  ],
+  "required": ["key"],
   "rls": {
     "read": {},
-    "create": {
-      "user_condition": {
-        "role": "admin"
-      }
-    },
-    "update": {
-      "user_condition": {
-        "role": "admin"
-      }
-    },
-    "delete": {
-      "user_condition": {
-        "role": "admin"
-      }
-    }
+    "create": { "user_condition": { "role": "admin" } },
+    "update": { "user_condition": { "role": "admin" } },
+    "delete": { "user_condition": { "role": "admin" } }
   }
 }

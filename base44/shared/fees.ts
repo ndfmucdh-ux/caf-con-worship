@@ -1,4 +1,5 @@
-// All money in cents. Only computed server-side. Rates come from PlatformSettings.
+// All money in cents. Computed strictly server-side from PlatformSettings.
+// Fixed ordering: member service fee waiver is applied BEFORE computing processing fee recovery.
 export function consumerFee(subtotal) {
   const d = subtotal / 100;
   let fee;
@@ -9,11 +10,19 @@ export function consumerFee(subtotal) {
   return Math.round(Math.min(fee, subtotal * 0.12));
 }
 
-export function computeFees(subtotal, settings) {
-  const consumerFeeCents = subtotal > 0 && settings.consumer_fee_enabled ? consumerFee(subtotal) : 0;
+export function computeFees(subtotal, settings, opts = {}) {
+  const waiveConsumer = !!opts.waiveConsumerFee;
+  const consumerFeeCents = !waiveConsumer && subtotal > 0 && settings.consumer_fee_enabled ? consumerFee(subtotal) : 0;
   const total = subtotal + consumerFeeCents;
   const processingFeeCents = subtotal > 0 && settings.processing_to_host ? Math.round(total * 0.029 + 30) : 0;
   const discoveryFeeCents = Math.round(subtotal * (Number(settings.commission_pct) || 0) / 100);
-  const hostNetCents = subtotal - processingFeeCents - discoveryFeeCents;
-  return { subtotalCents: subtotal, consumerFeeCents, processingFeeCents, discoveryFeeCents, hostNetCents, totalCents: total };
+  const hostNetCents = Math.max(0, subtotal - processingFeeCents - discoveryFeeCents);
+  return {
+    subtotalCents: subtotal,
+    consumerFeeCents,
+    processingFeeCents,
+    discoveryFeeCents,
+    hostNetCents,
+    totalCents: total,
+  };
 }

@@ -2,22 +2,56 @@
   "name": "Gathering",
   "type": "object",
   "properties": {
-    "title": {
+    "title": { "type": "string", "maxLength": 120 },
+    "description": { "type": "string", "maxLength": 5000 },
+    "primary_pillar": {
       "type": "string",
-      "maxLength": 120
-    },
-    "description": {
-      "type": "string",
-      "maxLength": 5000
+      "enum": [
+        "Faith & Spiritual Growth",
+        "Health & Wellness",
+        "Entrepreneurship & Professional Development",
+        "Education & Personal Growth",
+        "Family & Community"
+      ]
     },
     "category": {
       "type": "string",
       "enum": [
-        "Coffee & conversation",
-        "Worship nights",
-        "Acoustic sessions",
-        "Community tables",
+        "Worship gatherings",
+        "Prayer meetings",
         "Bible studies",
+        "Christian conferences",
+        "Retreats",
+        "Christian concerts",
+        "Discipleship gatherings",
+        "Coffee & conversation",
+        "Acoustic sessions",
+        "Fitness and movement",
+        "Nutrition and healthy living",
+        "Wellness workshops",
+        "Outdoor activities",
+        "Personal wellness experiences",
+        "Business networking",
+        "Entrepreneurship workshops",
+        "Leadership development",
+        "Business conferences",
+        "Professional development",
+        "Mentorship and coaching",
+        "Educational workshops",
+        "Seminars",
+        "Training sessions",
+        "Creative workshops",
+        "Personal development",
+        "Financial education",
+        "Homeschool gatherings",
+        "Parenting workshops",
+        "Family activities",
+        "Women's gatherings",
+        "Community outreach",
+        "Volunteer opportunities",
+        "Social gatherings",
+        "Worship nights",
+        "Community tables",
         "Wellness & fitness",
         "Pilates & movement",
         "Workshops & classes",
@@ -27,93 +61,66 @@
         "Business meetings"
       ]
     },
-    "starts_at": {
-      "type": "string",
-      "format": "date-time"
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "maxItems": 12
     },
-    "ends_at": {
-      "type": "string",
-      "format": "date-time"
-    },
-    "timezone": {
-      "type": "string"
-    },
-    "venue": {
-      "type": "string",
-      "maxLength": 180
-    },
-    "city": {
-      "type": "string",
-      "maxLength": 100
-    },
-    "host_name": {
-      "type": "string",
-      "maxLength": 100
-    },
-    "capacity": {
-      "type": "number"
-    },
-    "price_cents": {
-      "type": "number",
-      "default": 0
-    },
-    "vendor_fee_cents": {
-      "type": "number",
-      "default": 0
-    },
-    "vendor_spots": {
-      "type": "number"
-    },
-    "waiver_en": {
-      "type": "string",
-      "maxLength": 5000
-    },
-    "waiver_es": {
-      "type": "string",
-      "maxLength": 5000
-    },
+    "starts_at": { "type": "string", "format": "date-time" },
+    "ends_at": { "type": "string", "format": "date-time" },
+    "timezone": { "type": "string" },
+    "venue": { "type": "string", "maxLength": 180 },
+    "city": { "type": "string", "maxLength": 100 },
+    "host_name": { "type": "string", "maxLength": 100 },
+    "capacity": { "type": "number" },
+    "price_cents": { "type": "number", "default": 0 },
+    "vendor_fee_cents": { "type": "number", "default": 0 },
+    "vendor_spots": { "type": "number" },
+    "waiver_en": { "type": "string", "maxLength": 5000 },
+    "waiver_es": { "type": "string", "maxLength": 5000 },
+    "requires_parental_waiver": { "type": "boolean", "default": false },
     "image_key": {
       "type": "string",
       "enum": [
+        "faith",
+        "wellness",
+        "business",
+        "education",
+        "family",
         "coffee",
         "worship",
         "music",
         "community"
       ],
-      "default": "coffee"
+      "default": "faith"
     },
-    "cover_url": {
-      "type": "string"
-    },
-    "logo_url": {
-      "type": "string"
-    },
-    "sponsor_logos": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      },
-      "maxItems": 8
-    },
-    "flyers": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      },
-      "maxItems": 4
-    },
+    "cover_url": { "type": "string" },
+    "logo_url": { "type": "string" },
+    "sponsor_logos": { "type": "array", "items": { "type": "string" }, "maxItems": 8 },
+    "flyers": { "type": "array", "items": { "type": "string" }, "maxItems": 4 },
     "status": {
       "type": "string",
       "enum": [
+        "draft",
+        "pending_approval",
         "published",
-        "cancelled"
+        "upcoming",
+        "completed",
+        "under_review",
+        "cancelled",
+        "canceled"
       ],
       "default": "published"
     },
-    "is_sample": {
-      "type": "boolean",
-      "default": false
-    }
+    "payout_status": {
+      "type": "string",
+      "enum": ["holding", "eligible", "paused", "released", "refunded"],
+      "default": "holding"
+    },
+    "payout_eligible_at": { "type": "string", "format": "date-time" },
+    "payout_released_at": { "type": "string", "format": "date-time" },
+    "payout_paused": { "type": "boolean", "default": false },
+    "is_sample": { "type": "boolean", "default": false }
   },
   "required": [
     "title",
@@ -128,31 +135,17 @@
   ],
   "rls": {
     "read": {},
-    "create": {
-      "created_by_id": "{{user.id}}"
-    },
+    "create": { "created_by_id": "{{user.id}}" },
     "update": {
       "$or": [
-        {
-          "created_by_id": "{{user.id}}"
-        },
-        {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
+        { "created_by_id": "{{user.id}}" },
+        { "user_condition": { "role": "admin" } }
       ]
     },
     "delete": {
       "$or": [
-        {
-          "created_by_id": "{{user.id}}"
-        },
-        {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
+        { "created_by_id": "{{user.id}}" },
+        { "user_condition": { "role": "admin" } }
       ]
     }
   }

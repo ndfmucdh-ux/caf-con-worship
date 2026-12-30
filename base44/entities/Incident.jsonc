@@ -2,71 +2,49 @@
   "name": "Incident",
   "type": "object",
   "properties": {
-    "gathering_id": {
-      "type": "string"
+    "gathering_id": { "type": "string" },
+    "gathering_title": { "type": "string" },
+    "target_type": {
+      "type": "string",
+      "enum": ["gathering", "host", "partner", "review"],
+      "default": "gathering"
     },
-    "gathering_title": {
-      "type": "string"
-    },
+    "target_id": { "type": "string" },
     "category": {
       "type": "string",
       "enum": [
+        "fraud_scam",
+        "event_not_held",
+        "misleading_description",
+        "unsafe_conduct",
+        "community_standards",
+        "refund_payment",
+        "other",
         "safety",
         "harassment",
         "venue",
-        "payment",
-        "other"
+        "payment"
       ],
       "default": "other"
     },
-    "details": {
-      "type": "string",
-      "maxLength": 3000
-    },
+    "details": { "type": "string", "maxLength": 3000 },
     "status": {
       "type": "string",
-      "enum": [
-        "open",
-        "reviewing",
-        "resolved"
-      ],
+      "enum": ["open", "reviewing", "resolved"],
       "default": "open"
     },
-    "admin_note": {
-      "type": "string",
-      "maxLength": 2000
-    }
+    "admin_note": { "type": "string", "maxLength": 2000 }
   },
-  "required": [
-    "gathering_id",
-    "category",
-    "details"
-  ],
+  "required": ["gathering_id", "category", "details"],
   "rls": {
     "read": {
       "$or": [
-        {
-          "created_by_id": "{{user.id}}"
-        },
-        {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
+        { "created_by_id": "{{user.id}}" },
+        { "user_condition": { "role": "admin" } }
       ]
     },
-    "create": {
-      "created_by_id": "{{user.id}}"
-    },
-    "update": {
-      "user_condition": {
-        "role": "admin"
-      }
-    },
-    "delete": {
-      "user_condition": {
-        "role": "admin"
-      }
-    }
+    "create": { "created_by_id": "{{user.id}}" },
+    "update": { "user_condition": { "role": "admin" } },
+    "delete": { "user_condition": { "role": "admin" } }
   }
 }

@@ -2,143 +2,67 @@
   "name": "Booking",
   "type": "object",
   "properties": {
-    "gathering_id": {
-      "type": "string"
-    },
-    "host_id": {
-      "type": "string"
-    },
-    "member_id": {
-      "type": "string"
-    },
-    "guest_name": {
-      "type": "string"
-    },
-    "guest_email": {
-      "type": "string"
-    },
-    "guest_phone": {
-      "type": "string"
-    },
-    "qty": {
-      "type": "number",
-      "default": 1
-    },
-    "subtotal_cents": {
-      "type": "number"
-    },
-    "consumer_fee_cents": {
-      "type": "number"
-    },
-    "processing_fee_cents": {
-      "type": "number"
-    },
-    "discovery_fee_cents": {
-      "type": "number"
-    },
-    "host_net_cents": {
-      "type": "number"
-    },
-    "total_cents": {
-      "type": "number"
-    },
+    "gathering_id": { "type": "string" },
+    "host_id": { "type": "string" },
+    "member_id": { "type": "string" },
+    "guest_name": { "type": "string" },
+    "guest_email": { "type": "string" },
+    "guest_phone": { "type": "string" },
+    "qty": { "type": "number", "default": 1 },
+    "subtotal_cents": { "type": "number" },
+    "consumer_fee_cents": { "type": "number" },
+    "processing_fee_cents": { "type": "number" },
+    "discovery_fee_cents": { "type": "number" },
+    "host_net_cents": { "type": "number" },
+    "total_cents": { "type": "number" },
     "source": {
       "type": "string",
-      "enum": [
-        "host_link",
-        "platform",
-        "referral",
-        "crew",
-        "lineup"
-      ],
+      "enum": ["host_link", "platform", "referral", "crew", "lineup"],
       "default": "platform"
+    },
+    "settlement_mode": {
+      "type": "string",
+      "enum": ["platform_held", "connect_split"],
+      "default": "platform_held"
     },
     "status": {
       "type": "string",
-      "enum": [
-        "pending",
-        "paid",
-        "refunded",
-        "cancelled",
-        "checked_in",
-        "no_show"
-      ],
+      "enum": ["pending", "paid", "refunded", "cancelled", "checked_in", "no_show", "disputed"],
       "default": "pending"
     },
-    "stripe_session_id": {
-      "type": "string"
-    },
-    "locale": {
+    "stripe_session_id": { "type": "string" },
+    "stripe_payment_intent_id": { "type": "string" },
+    "stripe_charge_id": { "type": "string" },
+    "stripe_transfer_id": { "type": "string" },
+    "payout_id": { "type": "string" },
+    "refund_id": { "type": "string" },
+    "refund_amount_cents": { "type": "number", "default": 0 },
+    "refunded_at": { "type": "string", "format": "date-time" },
+    "dispute_status": {
       "type": "string",
-      "enum": [
-        "en",
-        "es"
-      ],
-      "default": "en"
+      "enum": ["none", "needs_response", "under_review", "won", "lost"],
+      "default": "none"
     },
-    "waiver_signed_name": {
-      "type": "string"
-    },
-    "waiver_signed_at": {
-      "type": "string",
-      "format": "date-time"
-    },
-    "reminded_24h": {
-      "type": "boolean",
-      "default": false
-    },
-    "reminded_2h": {
-      "type": "boolean",
-      "default": false
-    },
-    "followup_sent": {
-      "type": "boolean",
-      "default": false
-    },
-    "unsubscribed": {
-      "type": "boolean",
-      "default": false
-    },
-    "unsub_token": {
-      "type": "string"
-    }
+    "locale": { "type": "string", "enum": ["en", "es"], "default": "en" },
+    "waiver_signed_name": { "type": "string" },
+    "waiver_signed_at": { "type": "string", "format": "date-time" },
+    "reminded_24h": { "type": "boolean", "default": false },
+    "reminded_2h": { "type": "boolean", "default": false },
+    "followup_sent": { "type": "boolean", "default": false },
+    "unsubscribed": { "type": "boolean", "default": false },
+    "unsub_token": { "type": "string" }
   },
-  "required": [
-    "gathering_id",
-    "host_id",
-    "guest_name",
-    "guest_email"
-  ],
+  "required": ["gathering_id", "host_id", "guest_name", "guest_email"],
   "rls": {
     "read": {
       "$or": [
-        {
-          "data.host_id": "{{user.id}}"
-        },
-        {
-          "data.member_id": "{{user.id}}"
-        },
-        {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
+        { "data.host_id": "{{user.id}}" },
+        { "data.member_id": "{{user.id}}" },
+        { "user_condition": { "role": "admin" } }
       ]
     },
-    "create": {
-      "user_condition": {
-        "role": "admin"
-      }
-    },
-    "update": {
-      "user_condition": {
-        "role": "admin"
-      }
-    },
-    "delete": {
-      "user_condition": {
-        "role": "admin"
-      }
-    }
+    "create": { "user_condition": { "role": "admin" } },
+    "update": { "user_condition": { "role": "admin" } },
+    "delete": { "user_condition": { "role": "admin" } }
   }
 }
